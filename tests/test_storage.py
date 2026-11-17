@@ -8,12 +8,16 @@ import unittest
 from storage import DatasetStore
 from sales_data import validate_csv
 from streamlit.testing.v1 import AppTest
+from auth_helpers import login, isolate_demo_auth
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV = b'product_id,week_start,quantity_sold,unit\r\nX,2024-01-01,10,units\r\nX,2024-01-08,0,units\r\n'
 
 
 class StorageTest(unittest.TestCase):
+    def setUp(self):
+        isolate_demo_auth(self)
+
     def test_reopen_and_immutable_correction_chain(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'datasets.sqlite3'
@@ -48,7 +52,7 @@ class StorageTest(unittest.TestCase):
 
     def test_ui_save_reopen_and_correct(self):
         with TemporaryDirectory() as directory, patch.dict('os.environ', {'FORECAST_DB_PATH': str(Path(directory) / 'test.sqlite3')}):
-            app = AppTest.from_file(str(ROOT / 'app.py')).run()
+            app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
             next(b for b in app.button if b.label == 'Lagre datasettet').click().run()
             self.assertFalse(app.exception)
             self.assertEqual(len(DatasetStore(Path(directory) / 'test.sqlite3').list_versions()), 1)
@@ -57,7 +61,7 @@ class StorageTest(unittest.TestCase):
             next(b for b in app.button if b.label == 'Lagre rettelse som ny versjon').click().run()
             self.assertFalse(app.exception)
             self.assertEqual(next(f.value for f in app.dataframe if 'Antall solgt (stykk)' in f.value).iloc[0, 1], 123)
-            reopened = AppTest.from_file(str(ROOT / 'app.py')).run()
+            reopened = login(AppTest.from_file(str(ROOT / 'app.py')).run())
             next(b for b in reopened.button if b.label == 'Åpne valgt versjon').click().run()
             self.assertFalse(reopened.exception)
             self.assertEqual(next(f.value for f in reopened.dataframe if 'Antall solgt (stykk)' in f.value).iloc[0, 1], 123)
@@ -67,7 +71,7 @@ class StorageTest(unittest.TestCase):
             upload = BytesIO(CSV)
             upload.name = 'original.csv'
             with patch('streamlit.file_uploader', return_value=upload):
-                app = AppTest.from_file(str(ROOT / 'app.py')).run()
+                app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
                 next(b for b in app.button if b.label == 'Lagre datasettet').click().run()
                 self.assertFalse(app.exception)
                 store = DatasetStore(Path(directory) / 'test.sqlite3')

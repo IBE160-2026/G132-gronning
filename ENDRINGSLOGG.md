@@ -713,3 +713,19 @@ Spec og gjennomgang: `_bmad-output/implementation-artifacts/spec-samlet-arbeidsf
 og `outputs/designforslag/designgjennomgang.md`. Visuell kontroll på smal
 skjerm og i begge temaer gjenstår på grunn av blokkert nettlesertilgang.
 Finn commit med `git log --oneline -- app.py`.
+
+
+## 14. november 2026 – lokal planleggerinnlogging
+
+`auth.py` og `auth_ui.py` legger til lokal demo/konfigurert konto, saltet PBKDF2,
+serverstyrte sesjoner, åtte timers utløp, kontobegrensning og utlogging.
+`app.py` krever tilgang før data/database og leverer CSV som base64-data-URI.
+`.streamlit/config.toml` binder localhost med XSRF/CORS og uten statisk servering.
+`create_password_hash.py` tar kun skjult terminalinndata. Autentiseringstester og
+UI-tester dekker tilgangsgrensen og eksisterende funksjoner gjennom ekte innlogging.
+Sluttkontroll 17. november: alle 28 tester bestod etter tre uavhengige
+kode-/kanttilfelle-/testgjennomganger. Funn om terminalinndata, låsing og
+testisolasjon er rettet; CSV-bytes og filnavn kontrolleres automatisk.
+Manuell nettleserprøve ble stoppet av verktøyet og gjenstår; se
+innloggingsspesifikasjonen. Planeksport og godkjenning inngår ikke.
+Finn commit med `git log --oneline -- auth.py`.

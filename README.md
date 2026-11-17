@@ -70,8 +70,8 @@ Feil i CSV-struktur eller manglende uker må fortsatt rettes før import.
 Databasen ligger i `data/local/datasets.sqlite3` og er ignorert av Git. For en
 annen lokal plassering kan `FORECAST_DB_PATH` settes før oppstart. Ta sikkerhetskopi
 av databasefilen når appen er stoppet. Filer synkroniseres ikke gjennom GitHub.
-Dette er lokal lagring uten innlogging; ikke publiser appen med sensitive data
-før tilgangsstyring er implementert. Lagring av godkjente planer er et senere trinn.
+Dette er en lokal demonstrasjon med innlogging, ikke en ferdig løsning for offentlig
+publisering med sensitive data. Lagring av godkjente planer er et senere trinn.
 
 ## Prognoser og faglig grunnlag
 
@@ -107,3 +107,27 @@ Kjør alle beregnings-, import- og visningstester:
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+
+## Innlogging for lokal demonstrasjon
+
+Serveren bindes til 127.0.0.1. Logg inn som `planlegger` med det offentlige
+**demopassordet** `Friluft-demo-2026`. Dette passordet brukes bare til demonstrasjon.
+Ingen eksterne identitetstjenester eller personlige API-nøkler trengs.
+
+For en egen lokal konto, kjør `.\.venv\Scripts\python.exe scripts/create_password_hash.py`.
+Skriv passordet i de skjulte terminalfeltene. Sett deretter miljøvariablene
+`FORECAST_AUTH_MODE` til `local`, `FORECAST_AUTH_USERNAME` til ønsket brukernavn
+og `FORECAST_AUTH_PASSWORD_HASH` til den genererte hashverdien før serverstart.
+Bruk en enkeltanført PowerShell-streng for hashen slik at `$` bevares.
+Ufullstendig eller ugyldig konfigurasjon avviser tilgang uten demofallback.
+Passord hashes med unik salt og PBKDF2-HMAC-SHA256, 600000 iterasjoner.
+
+Hver nettleserøkt har en separat serversesjon med planleggerrolle i maksimalt
+åtte timer. Serverrestart opphever alle sesjoner. Fem mislykkede forsøk gir
+60 sekunders pause for kontoen; ukjent bruker og feil passord har samme melding.
+«Logg ut» opphever sesjonen og tømmer data og widgetvalg i nettleserøkten.
+Ingen husk meg-funksjon, selvregistrering eller passordgjenoppretting inngår.
+CSV-nedlasting leveres som en data-URI til den innloggede klienten uten en
+separat offentlig Streamlit-mediaadresse. Allerede nedlastede filer kan ikke
+kalles tilbake. Godkjenning av planer og planeksport gjenstår.

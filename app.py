@@ -11,8 +11,11 @@ from sales_data import validate_csv
 from forecasting import METHODS, forecast, evaluate
 from scenarios import calculate_scenarios
 from storage import DatasetStore
+from auth_ui import require_planner, dataset_download
 
 st.set_page_config(page_title="Friluft – etterspørselsplanlegging", page_icon="🏕️", layout="wide")
+
+require_planner()
 
 st.title("Fra salgshistorikk til plan")
 st.write("En prototype for prognoser og planlegging av salg av friluftsprodukter.")
@@ -85,7 +88,7 @@ with choices:
 history = sales.loc[sales["product_id"] == selected_product].sort_values("week_start")
 
 with data_panel:
-    st.caption("Lokal lagring på denne maskinen. Ingen innlogging ennå. Originalfil og tidligere versjoner beholdes; rettelser gjelder mengde på eksisterende produktuker. Strukturelle importfeil må rettes i CSV før lagring.")
+    st.caption("Lokal lagring på denne maskinen for innlogget planlegger. Originalfil og tidligere versjoner beholdes; rettelser gjelder mengde på eksisterende produktuker. Strukturelle importfeil må rettes i CSV før lagring.")
     try:
         if active_id is None and st.button("Lagre datasettet"):
             saved_id = store.save_original(source_bytes, source_name)
@@ -110,7 +113,7 @@ with data_panel:
             else:
                 st.rerun()
         if active_id:
-            st.download_button("Last ned denne versjonens CSV", source_bytes, file_name=f"dataset-{active_id}.csv", mime="text/csv")
+            dataset_download(source_bytes, active_id)
             week = st.selectbox("Produktuke som skal rettes", history.week_start.dt.strftime('%Y-%m-%d').tolist(), key=f"correction_week_{active_id}_{selected_product}")
             old_quantity = int(history.loc[history.week_start.dt.strftime('%Y-%m-%d') == week, 'quantity_sold'].iloc[0])
             with st.form(f"correction_{active_id}_{selected_product}_{week}"):

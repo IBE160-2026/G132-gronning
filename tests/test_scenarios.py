@@ -6,6 +6,7 @@ from unittest.mock import patch
 import unittest
 
 from streamlit.testing.v1 import AppTest
+from auth_helpers import login, isolate_demo_auth
 import pandas as pd
 import streamlit as st
 from scenarios import calculate_scenarios
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ScenarioTest(unittest.TestCase):
     def setUp(self):
+        isolate_demo_auth(self)
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         environment = patch.dict('os.environ', {'FORECAST_DB_PATH': str(Path(directory.name) / 'test.sqlite3')})
@@ -41,7 +43,7 @@ class ScenarioTest(unittest.TestCase):
                 calculate_scenarios(*args)
 
     def test_ui_recomputes_for_choices(self):
-        app = AppTest.from_file(str(ROOT / 'app.py')).run()
+        app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
         self.assertFalse(app.exception)
         for method in app.selectbox(key='scenario_method').options:
             app.selectbox(key='scenario_method').select(method).run()
@@ -69,7 +71,7 @@ class ScenarioTest(unittest.TestCase):
         self.assertTrue((next(f.value for f in app.dataframe if 'Planlagt mengde (stykk)' in f.value)['Planlagt mengde (stykk)'] == 0).all())
 
     def test_main_chart_matches_selected_product_and_plan(self):
-        app = AppTest.from_file(str(ROOT / 'app.py')).run()
+        app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
         app.selectbox(key='selected_product').select('P05')
         app.selectbox(key='scenario_method').select('Sesongnaiv')
         app.selectbox(key='selected_scenario').select('Høy')

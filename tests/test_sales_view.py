@@ -8,6 +8,7 @@ import unittest
 
 import pandas as pd
 from streamlit.testing.v1 import AppTest
+from auth_helpers import login, isolate_demo_auth
 from forecasting import evaluate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class SalesViewTest(unittest.TestCase):
     def setUp(self):
+        isolate_demo_auth(self)
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         environment = patch.dict('os.environ', {'FORECAST_DB_PATH': str(Path(directory.name) / 'test.sqlite3')})
@@ -23,7 +25,7 @@ class SalesViewTest(unittest.TestCase):
 
     def test_each_product_shows_its_history_and_total(self):
         sales = pd.read_csv(ROOT / 'data/synthetic/sales_history_clean.csv')
-        app = AppTest.from_file(str(ROOT / 'app.py')).run()
+        app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
         self.assertFalse(app.exception)
         self.assertEqual(len(app.selectbox[0].options), 5)
         for product_id in sales.product_id.unique():
@@ -53,7 +55,7 @@ class SalesViewTest(unittest.TestCase):
                 upload = BytesIO(sales.loc[sales.product_id == 'P01'].head(weeks).to_csv(index=False).encode('utf-8'))
                 upload.name = 'kort.csv'
                 with patch('streamlit.file_uploader', return_value=upload):
-                    app = AppTest.from_file(str(ROOT / 'app.py')).run()
+                    app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
                 self.assertFalse(app.exception)
                 history = next(f.value for f in app.dataframe if 'Antall solgt (stykk)' in f.value)
                 self.assertEqual(len(history), weeks)
@@ -69,7 +71,7 @@ class SalesViewTest(unittest.TestCase):
         upload = BytesIO(b'product_id,week_start,quantity_sold,unit\nX,2024-01-01,-1,units\n')
         upload.name = 'feil.csv'
         with patch('streamlit.file_uploader', return_value=upload):
-            app = AppTest.from_file(str(ROOT / 'app.py')).run()
+            app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
         self.assertFalse(app.exception)
         self.assertTrue(any('Importen er avvist' in error.value for error in app.error))
         self.assertFalse(app.dataframe)
