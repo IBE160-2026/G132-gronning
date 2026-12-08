@@ -84,3 +84,21 @@ kontrollverdier fra de medfølgende dataene, ikke et visuelt testresultat.
 Brukeren må gjennomføre nettleserprøven eller gjøre nettlesertilgang mulig.
 Smal skjerm, temaer, faktisk nedlasting og en annen persons brukertest
 er fortsatt ikke bekreftet.
+
+## PC-styrt lagring av eksempeldata 8. desember 2026
+
+### Oppgave og plan
+Brukeren ba om at jeg overtok PC-en og ordnet datalagringen i appen.
+Bruk et tilgjengelig Edge-vindu og lagre medfølgende eksempeldata via UI.
+
+### Resultat
+Native Edge-kontroll fungerte i det nye, synlige vinduet selv om browser host
+fortsatt var utilgjengelig. Åpnet lokal app, logget inn med offentlig demokonto,
+åpnet datagrunnlag og trykket «Lagre datasettet». UI bekreftet aktiv lagret
+versjon `9e376b0c-c5e5-4b0b-b734-cd933f89fedc`, Syntetiske eksempeldata.
+Datasettet er lagret lokalt og åpnet i denne nettleserøkten. Ingen CSV-opplasting
+var nødvendig. Innlogging og lagring er dermed prøvd i en faktisk nettleser.
+
+### Åpne punkter
+Dette bekrefter ikke hele leveringsprøven. Godkjenning, gjenåpning, faktisk
+nedlasting, utlogging, smal skjerm og temaer må fortsatt prøves manuelt.
