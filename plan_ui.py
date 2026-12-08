@@ -23,6 +23,7 @@ def clear_confirmation():
 
 
 def reset_adjustments():
+    st.session_state.pop('_plan_fingerprint', None)
     for key in list(st.session_state):
         if key.startswith('plan_quantity_') or key.startswith('plan_reason_') or key == 'plan_confirm':
             del st.session_state[key]
@@ -77,13 +78,17 @@ def show_approval(store, **choices):
         fingerprint = hashlib.sha256(json.dumps(choices, sort_keys=True).encode()).hexdigest()
         if st.session_state.get('_plan_fingerprint') != fingerprint:
             reset_adjustments()
+            for row in draft['weeks']:
+                st.session_state[f"plan_quantity_{row['week_start']}"] = row['rounded']
+                st.session_state[f"plan_reason_{row['week_start']}"] = ''
+            st.session_state['plan_confirm'] = False
             st.session_state['_plan_fingerprint'] = fingerprint
         st.caption('Hver uke avrundes etter scenario og margin til nærmeste heltall, med 0,5 opp. Endret heltallsmengde krever begrunnelse.')
         adjustments = {}
         with st.expander('Ukejusteringer – hele enheter og begrunnelser'):
             for row in draft['weeks']:
                 week = row['week_start']
-                quantity = st.number_input(f'Endelig mengde {week}', min_value=0, value=row['rounded'], step=1, key=f'plan_quantity_{week}', on_change=clear_confirmation)
+                quantity = st.number_input(f'Endelig mengde {week}', min_value=0, step=1, key=f'plan_quantity_{week}', on_change=clear_confirmation)
                 reason = st.text_input(f'Begrunnelse {week}', key=f'plan_reason_{week}', on_change=clear_confirmation)
                 adjustments[week] = {'quantity': quantity, 'reason': reason}
         valid = True

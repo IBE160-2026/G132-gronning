@@ -134,6 +134,7 @@ class PlanViewTest(unittest.TestCase):
         product = pd.read_csv(ROOT / 'data/synthetic/products.csv').product_id.iloc[1]
         app.selectbox(key='selected_product').select(product).run()
         assert_reset(week)
+
         week = customize()
         app.selectbox(key='scenario_method').select_index(1).run()
         assert_reset(week)
@@ -148,3 +149,57 @@ class PlanViewTest(unittest.TestCase):
             app.run()
         app.run()
         assert_reset(week)
+
+    def test_scenario_change_sends_new_quantities_to_browser(self):
+        app = self.app()
+        button(app, 'Lagre datasettet').click().run()
+        before = next(f.value for f in app.dataframe if 'Avrundet mengde' in f.value.columns)
+        week = before.iloc[0]['Uke']
+        app.number_input(key=f'plan_quantity_{week}').set_value(123)
+        app.text_input(key=f'plan_reason_{week}').set_value('Gammelt utkast').run()
+        app.checkbox(key='plan_confirm').check().run()
+        app.selectbox(key='selected_scenario').select('Høy').run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        after = next(f.value for f in app.dataframe if 'Avrundet mengde' in f.value.columns)
+        self.assertNotEqual(before['Avrundet mengde'].tolist(), after['Avrundet mengde'].tolist())
+        for row in after.to_dict('records'):
+            widget = app.number_input(key=f"plan_quantity_{row['Uke']}")
+            self.assertEqual(widget.value, row['Avrundet mengde'])
+            # Nettleseren må få en eksplisitt verdioppdatering; intern default er ikke nok.
+            self.assertTrue(widget.proto.set_value)
+            self.assertEqual(widget.proto.value, row['Avrundet mengde'])
+        reason = app.text_input(key=f'plan_reason_{week}')
+        self.assertEqual(reason.value, '')
+        self.assertTrue(reason.proto.set_value)
+        self.assertEqual(reason.proto.value, '')
+        confirmation = app.checkbox(key='plan_confirm')
+        self.assertFalse(confirmation.value)
+        self.assertTrue(confirmation.proto.set_value)
+        self.assertFalse(confirmation.proto.value)
+
+        original = app.session_state['active_dataset_id']
+        store = DatasetStore(self.path)
+        changed = store.correct_quantity(original, 'P01', '2025-12-22', 101, 'Testkilde')
+        app.run()
+        app.selectbox(key='saved_version').select(changed).run()
+        button(app, 'Åpne valgt versjon').click().run()
+        self.assertFalse(app.exception)
+        preview = next(f.value for f in app.dataframe if 'Avrundet mengde' in f.value.columns)
+        for row in preview.to_dict('records'):
+            widget = app.number_input(key=f"plan_quantity_{row['Uke']}")
+            self.assertTrue(widget.proto.set_value)
+            self.assertEqual(widget.proto.value, row['Avrundet mengde'])
+
+        upload = BytesIO(b'ugyldig CSV')
+        upload.name = 'invalid.csv'
+        with patch('streamlit.file_uploader', return_value=upload):
+            app.run()
+            self.assertFalse(any(b.label == 'Godkjenn og lagre planen' for b in app.button))
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        preview = next(f.value for f in app.dataframe if 'Avrundet mengde' in f.value.columns)
+        self.assertEqual(preview['Endelig mengde'].tolist(), preview['Avrundet mengde'].tolist())
+        self.assertTrue(all(app.number_input(key=f"plan_quantity_{row['Uke']}").proto.set_value
+                            for row in preview.to_dict('records')))

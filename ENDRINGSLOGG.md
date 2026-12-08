@@ -761,3 +761,14 @@ Endring av utkast påvirker ikke filen. CSV-sitering og den samlede flyten
 fra innlogging til gjenåpning og eksport kontrolleres automatisk.
 Faktisk klikk/nedlasting og visuell kontroll gjenstår fordi browser host
 er utilgjengelig.
+
+## 8. desember 2026 – rettet gamle mengder i godkjenningsutkastet
+
+En faktisk nettleserprøve avdekket at feltene kunne beholde gamle mengder
+etter scenariobytte, selv om beregningstabellen var oppdatert. Appen krevde
+da feilaktig begrunnelse for alle tolv uker. Nye feltverdier sendes nå
+uttrykkelig til nettleseren, og hele utkasttilstanden nullstilles ved nytt
+grunnlag eller ugyldig import. En regresjonstest kontrollerer klientoppdatering.
+Hjelpetekst skiller historiske salgsrettelser fra fremtidige planjusteringer.
+Prøveplan med total 234 er godkjent i Edge og faktisk nedlastet som CSV;
+filens tolv mengder er kontrollert mot lagret godkjenning.

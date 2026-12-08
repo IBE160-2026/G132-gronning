@@ -102,3 +102,36 @@ var nødvendig. Innlogging og lagring er dermed prøvd i en faktisk nettleser.
 ### Åpne punkter
 Dette bekrefter ikke hele leveringsprøven. Godkjenning, gjenåpning, faktisk
 nedlasting, utlogging, smal skjerm og temaer må fortsatt prøves manuelt.
+
+## Feilsøking og fullført prøveplan 8. desember 2026
+
+### Oppgave og plan
+Brukeren meldte at prøven ikke fungerte. Undersøk app og lagring,
+rett bekreftet feil og fullfør godkjenning/nedlasting gjennom nettleseren.
+
+### Resultat
+Lokal database hadde to dataversjoner, men ingen godkjente planer. UI viste
+en historisk rettelse av første salgsuke til 25 og manglende begrunnelse ved
+et nytt rettelsesforsøk. Samtidig beholdt alle tolv fremtidige planfelt 15
+etter bytte til Høy, mens avrundet beregning var 18. Dette er en bekreftet
+synkroniseringsfeil som de tidligere AppTest-kontrollene ikke fanget.
+
+Rettet ved eksplisitte session-verdier som sendes til klienten og ved å
+nullstille fingeravtrykk sammen med feltene. Ny regresjonstest sjekker
+klientoppdateringer av mengde/begrunnelse/bekreftelse, dataversjonsbytte
+og retur fra ugyldig import. Uavhengig gjennomgang ga to funn; begge rettet.
+Historisk rettelse er bevart. Hjelpetekst forklarer forskjellen på
+historiske salgsrettelser og fremtidige ukejusteringer.
+
+Native Edge: åpnet original dataversjon
+`9e376b0c-c5e5-4b0b-b734-cd933f89fedc`, valgte MA(4), Høy +20 % og margin +10 %.
+Alle tolv planfelt viste 19 uten falske feil. Endret første uke til 25 med
+«Manuell demoprøve», kontrollerte resten til 19 og godkjente planen med ID
+`30aed956-33e8-4d09-a16d-dc5c288330a9`. Lastet faktisk ned CSV i Edge og leste
+filen i Downloads: tolv rader, mengder [25, 19, …, 19], total 234 og eksakt
+samsvar med den lagrede godkjenningen.
+Samlet sluttkontroll bestod med 42 tester på 49,139 sekunder og ren diffkontroll.
+
+### Åpne punkter
+Smal skjerm, begge temaer, separat økt/utlogging og gjenåpning etter
+serverrestart er fortsatt ikke manuelt bekreftet i denne prøven.

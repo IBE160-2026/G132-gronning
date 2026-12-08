@@ -124,6 +124,7 @@ with data_panel:
                 st.rerun()
         if active_id:
             dataset_download(source_bytes, active_id)
+            st.caption("Her retter du historiske salgstall. For å endre fremtidige planuker, gå til «Godkjenn planen» → «Ukejusteringer» nedenfor.")
             week = st.selectbox("Produktuke som skal rettes", history.week_start.dt.strftime('%Y-%m-%d').tolist(), key=f"correction_week_{active_id}_{selected_product}")
             old_quantity = int(history.loc[history.week_start.dt.strftime('%Y-%m-%d') == week, 'quantity_sold'].iloc[0])
             with st.form(f"correction_{active_id}_{selected_product}_{week}"):
