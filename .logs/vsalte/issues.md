@@ -9,8 +9,9 @@
 
 - [x] 2026-11-07 — Scenarioer og margin implementert (løst 2026-11-07); eksport føres separat.
 - [x] 2026-11-14 — Lokal planleggerinnlogging implementert, gjennomgått og kontrollert med 28 beståtte tester. [Innloggingsspesifikasjon](../../../_bmad-output/implementation-artifacts/spec-innlogging-planlegger.md) (løst 2026-11-17).
-- [ ] 2026-11-07 — Sporbar godkjenning gjenstår.
-- [ ] 2026-12-08 — Utkast til plangodkjenning skrevet i `_bmad-output/implementation-artifacts/spec-plangodkjenning.md`; avrunding og lagring av datagrunnlag må avklares før godkjenning og implementering.
+- [x] 2026-11-07 — Sporbar godkjenning implementert 8. desember med uforanderlige snapshot, begrunnede ukejusteringer og kildeversjon; 39 tester bestod etter uavhengig gjennomgang.
+- [x] 2026-12-08 — Brukeren godkjente spesifikasjonen, avrunding til nærmeste heltall med 0,5 opp og eksplisitt lagret dataversjon før godkjenning.
+- [ ] 2026-12-08 — Visuell kontroll av plangodkjenning/gjenåpning, smal skjerm og lyst/mørkt tema gjenstår; browser host er fortsatt utilgjengelig.
 - [x] 2026-11-07 — Avklar KI-omfang i appen etter brukerens utsettelse av regresjon. Brukeren fastslår ingen KI-funksjonalitet i v1; KI/ML er videreutvikling i brief og prosjektplan. Dette påstår ikke faglærers godkjenning (løst 2026-11-14).
 
 - [ ] 2026-11-07 — CSV-eksport av planen gjenstår.

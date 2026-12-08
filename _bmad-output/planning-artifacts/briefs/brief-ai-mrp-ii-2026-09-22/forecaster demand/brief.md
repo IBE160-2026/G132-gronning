@@ -45,7 +45,7 @@ At the user's direction, classical statistical methods replace the earlier AI/ML
 
 The chosen development direction is a Python web application with Streamlit, pandas and SQLite for local persistence. This keeps the data workflow and forecasting in one language. Forecasting, validation, and evaluation must be separate from the UI and independently testable. Authentication details and dependency versions belong in architecture work. Example data and a local setup guide must allow assessment without personal keys or paid accounts.
 
-Dataset construction, evaluation windows, and calculation rules are specified in [addendum.md](../addendum.md). Synthetic data, sales views, CSV validation, forecasting, scenarios, local permanent imports and explained quantity corrections are implemented. Local planner login, logout and server-side access checks are now implemented and automatically tested; manual browser verification remains. Approval and plan export still remain. The login is a local demonstration, not a production deployment. Tests document the implemented behavior.
+Dataset construction, evaluation windows, and calculation rules are specified in [addendum.md](../addendum.md). Synthetic data, sales views, CSV validation, forecasting, scenarios, local permanent imports and explained quantity corrections are implemented. Local planner login, logout and server-side access checks are now implemented and automatically tested; manual browser verification remains. Immutable plan approval with explained weekly overrides and reopening is implemented; plan export and manual browser verification remain. The login is a local demonstration, not a production deployment. Tests document the implemented behavior.
 
 ## Success criteria
 

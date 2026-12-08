@@ -729,3 +729,25 @@ testisolasjon er rettet; CSV-bytes og filnavn kontrolleres automatisk.
 Manuell nettleserprøve ble stoppet av verktøyet og gjenstår; se
 innloggingsspesifikasjonen. Planeksport og godkjenning inngår ikke.
 Finn commit med `git log --oneline -- auth.py`.
+
+
+## 8. desember 2026 – sporbar godkjenning av tolvukersplaner
+
+`plans.py` bygger og validerer snapshot fra lagret dataversjon med eksisterende
+prognose-/scenarioregler. Hver uke avrundes etter scenario og margin til
+nærmeste heltall, med 0,5 opp. Begrunnede ukejusteringer, alle prosenter,
+metodeparametere/beregningsversjon, datoer og uavrundet grunnlag bevares.
+Godkjenner og UTC-tidspunkt hentes på serveren etter ny sesjonskontroll.
+
+`plan_storage.py` oppretter en additiv SQLite-tabell med kilde-FK og innsetting,
+liste og gjenåpning, uten oppdatering eller sletting. `plan_ui.py` og `app.py`
+viser tolv endelige mengder og begrunnelser før uttrykkelig godkjenning og
+gjenåpner snapshot uavhengig av aktivt utkast. Endrede valg nullstiller
+ukejusteringer; endrede ukeverdier krever ny bekreftelse.
+
+`tests/test_plans.py`, `tests/test_plan_view.py` og `tests/test_auth_view.py`
+dekker håndregning, atomisk avvisning, kildeversjoner, gjenåpning, nye ID-er,
+identitetskontroll, utkastbytte og databasefeil. CSV-eksport følger separat.
+Manuell nettleserprøve av godkjenning/gjenåpning, smal skjerm og temaer
+gjenstår inntil dokumentert. Finn eventuell commit med
+`git log --oneline -- plans.py`.

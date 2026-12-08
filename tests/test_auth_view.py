@@ -19,7 +19,7 @@ class AuthViewTest(unittest.TestCase):
         return AppTest.from_file(str(ROOT/'app.py')).run()
 
     def test_anonymous_invalid_and_logout_do_not_access_data(self):
-        with patch('pandas.read_csv') as read, patch('storage.DatasetStore') as store, patch('forecasting.forecast') as forecast, patch('scenarios.calculate_scenarios') as scenarios:
+        with patch('pandas.read_csv') as read, patch('storage.DatasetStore') as store, patch('forecasting.forecast') as forecast, patch('scenarios.calculate_scenarios') as scenarios, patch('plan_storage.PlanStore') as plans:
             app = self.app()
             app.button[0].click().run()
             self.assertTrue(app.error)
@@ -29,7 +29,7 @@ class AuthViewTest(unittest.TestCase):
             app.button[0].click().run()
             self.assertTrue(app.error)
             self.assertFalse(app.exception)
-            for operation in (read,store,forecast,scenarios): operation.assert_not_called()
+            for operation in (read,store,forecast,scenarios,plans): operation.assert_not_called()
             self.assertFalse(app.dataframe)
             self.assertFalse(any('data:text/csv' in m.value for m in app.markdown))
 

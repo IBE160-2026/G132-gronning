@@ -27,7 +27,7 @@ Kun etterspørselsstyring inngår. EOQ, MRP, lagerstyring, kapasitet og detaljpl
 - Streamlit med produktvelger, historikkgraf, tabell og totalsum.
 - CSV-opplasting med formatkontroll, radfeil, duplikater, interne ukehull og avviksvarsler. Gyldig opplasting kan nå lagres eksplisitt i SQLite med uforanderlige versjoner og begrunnede mengderettelser.
 - SCM200-prognoser med graf og fremtidstabell, historisk MAE og separat holdout er implementert i denne leveransen.
-- Scenarioer, sikkerhetsmargin, permanent datalagring og begrunnede mengderettelser er implementert. Lokal planleggerinnlogging, utlogging og serverkontroll er implementert og automatisk testet; manuell nettleserprøve gjenstår. Godkjenning og planeksport er fortsatt planlagte funksjoner.
+- Scenarioer, sikkerhetsmargin, permanent datalagring og begrunnede mengderettelser er implementert. Lokal planleggerinnlogging, utlogging og serverkontroll er implementert og automatisk testet; manuell nettleserprøve gjenstår. Sporbar godkjenning av tolvukersplaner er implementert 8. desember: eksplisitt lagret kilde, heltallsavrunding med 0,5 opp, begrunnede ukejusteringer og uforanderlig snapshot med serveridentitet. Planeksport og manuell nettleserprøve av godkjenningen gjenstår.
 
 ## Prioritert arbeidsplan
 
@@ -56,4 +56,4 @@ Uke 51 skal brukes til testing og feilretting fremfor nye funksjoner. Lagre oppg
 
 ## Neste utviklingsoppgave
 
-Bygg begrunnede justeringer av planuker og sporbar godkjenning av planer, og koble deretter eksport til godkjenningslagringen. Gjennomfør også manuell kontroll av innlogging og datasett-nedlasting når nettlesertilgangen virker. Før ukentlig status med utført arbeid, testbevis, faktisk tidsbruk, gjenstående timer og risiko mot uke 51.
+Bygg CSV-eksport fra de eksakte heltallsmengdene i lagret godkjenning uten ny prognoseberegning. Godkjenning og begrunnede justeringer er implementert og automatisk testet; gjennomfør også manuell prøve av godkjenning, gjenåpning, smal skjerm og begge temaer. Gjennomfør også manuell kontroll av innlogging og datasett-nedlasting når nettlesertilgangen virker. Før ukentlig status med utført arbeid, testbevis, faktisk tidsbruk, gjenstående timer og risiko mot uke 51.

@@ -53,7 +53,33 @@ per produkt avvises. Manglende verdi er forskjellig fra nullsalg.
 Uvanlig høye verdier gir varsel uten automatisk endring. Rett feil i originalfilen
 og last opp på nytt. Ingen automatisk retting utføres.
 
-## Lokal lagring og rettelser
+## Godkjenning av en tolvukersplan
+
+Lagre datasettet eksplisitt, åpne den lagrede versjonen og fjern eventuell
+opplasting før godkjenning. Under «Godkjenn planen» vises alle tolv uker med
+uavrundet prognose, scenario, separat margin, avrundet mengde, ukejustering,
+begrunnelse og endelig heltallsmengde. Hver uke avrundes til nærmeste heltall
+etter scenario og margin, med 0,5 opp. Mengdene må være ikke-negative heltall.
+Endret mengde krever en begrunnelse; uendrede uker trenger ingen.
+
+Kontroller tabellen, kryss av bekreftelsen og trykk «Godkjenn og lagre planen».
+Endring av ukemengde eller begrunnelse krever ny bekreftelse. Nye produkt-,
+metode-, scenario-, prosent- eller kildevalg nullstiller justeringene.
+Feil avvises samlet uten delvis lagring.
+
+«Godkjente planer» åpner lagrede snapshot uavhengig av gjeldende utkast,
+også etter omstart og ny innlogging. Hver godkjenning får egen UUID og lagrer
+dataversjon, produkt, metodeparametere og beregningsversjon, prognosetidspunkt,
+prosenter, avrundingsregel, tolv eksakte mengder og begrunnelser samt godkjenner
+fra serversesjonen og godkjenningstidspunkt i UTC. Planer kan ikke redigeres
+eller overskrives i appen. Kildeversjonen og dens rettelseskjede beholdes i
+samme lokale database. Den nye SQLite-tabellen endrer ikke eksisterende datasett.
+
+CSV-eksport av godkjent snapshot er neste leveranse. Manuell nettleserprøve
+av godkjenning/gjenåpning, smal skjerm og lyst/mørkt tema gjenstår inntil
+den er dokumentert; automatiserte UI-tester erstatter ikke visuell kontroll.
+
+## Lagring av dataversjoner
 
 Åpne «Lagre, åpne og rette datasett» og trykk «Lagre datasettet» for å lagre
 gyldig CSV eller eksempeldata. Originalfilen bevares byte for byte med UUID og
@@ -71,7 +97,7 @@ Databasen ligger i `data/local/datasets.sqlite3` og er ignorert av Git. For en
 annen lokal plassering kan `FORECAST_DB_PATH` settes før oppstart. Ta sikkerhetskopi
 av databasefilen når appen er stoppet. Filer synkroniseres ikke gjennom GitHub.
 Dette er en lokal demonstrasjon med innlogging, ikke en ferdig løsning for offentlig
-publisering med sensitive data. Lagring av godkjente planer er et senere trinn.
+publisering med sensitive data. Godkjente planer lagres i samme database.
 
 ## Prognoser og faglig grunnlag
 
@@ -99,8 +125,8 @@ Velg et scenario og legg eventuelt til en separat margin (standard 0 %).
 Eksempel: prognose 100, høy +20 % og margin +10 % gir 120 + 12 = 132.
 Graf og tabell viser antakelser og mengdevirkning. Produktbytte beholder
 prosentvalgene, men beregner verdiene på nytt. Dette er planleggingsantakelser,
-ikke statistiske intervaller eller sikkerhetslager. Verdiene lagres ikke
-permanent og er ennå ikke en godkjent plan eller eksport.
+ikke statistiske intervaller eller sikkerhetslager. Utkastet blir først en
+permanent, godkjent plan når du bruker «Godkjenn og lagre planen».
 
 Kjør alle beregnings-, import- og visningstester:
 
@@ -130,4 +156,4 @@ Hver nettleserøkt har en separat serversesjon med planleggerrolle i maksimalt
 Ingen husk meg-funksjon, selvregistrering eller passordgjenoppretting inngår.
 CSV-nedlasting leveres som en data-URI til den innloggede klienten uten en
 separat offentlig Streamlit-mediaadresse. Allerede nedlastede filer kan ikke
-kalles tilbake. Godkjenning av planer og planeksport gjenstår.
+kalles tilbake. Godkjenning av planer er implementert; CSV-eksport følger separat.

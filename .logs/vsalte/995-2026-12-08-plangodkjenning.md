@@ -21,3 +21,20 @@ Endringene klargjøres for commit og push etter brukerens anmodning.
 - Avklar avrunding og eksplisitt kontra automatisk lagring av datagrunnlag.
 - Godkjenn spesifikasjonen før implementering; deretter godkjenning, eksport
   og helhetlig kontroll. Manuell nettleserprøve gjenstår.
+
+## Videreføring 8. desember 2026 – godkjenning implementert
+
+### Oppgave og plan
+Brukeren godkjente begge anbefalingene og spesifikasjonen. Implementer
+sporbar godkjenning først, deretter eksport og kontroll av hele flyten.
+
+### Resultat
+Lagt til godkjenningsutkast med hele enheter, begrunnede ukejusteringer,
+uttrykkelig bekreftelse og uforanderlig SQLite-snapshot fra lagret dataversjon.
+Gjenåpning virker uavhengig av aktivt utkast. Ny godkjenning får ny ID.
+Tre uavhengige gjennomganger er gjennomført; bekreftede patch-funn er rettet.
+Sluttkjøring: 39 tester bestod på 42,062 sekunder; diffkontroll bestod.
+
+### Åpne punkter
+CSV-eksport følger som neste leveranse i samme arbeidsøkt. Browser host
+er fortsatt utilgjengelig; visuell prøve og faktisk nedlasting gjenstår.

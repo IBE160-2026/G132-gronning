@@ -12,10 +12,12 @@ from forecasting import METHODS, forecast, evaluate
 from scenarios import calculate_scenarios
 from storage import DatasetStore
 from auth_ui import require_planner, dataset_download
+from plan_storage import PlanStore
+from plan_ui import show_saved_plans, show_approval, track_source, reset_adjustments
 
 st.set_page_config(page_title="Friluft – etterspørselsplanlegging", page_icon="🏕️", layout="wide")
 
-require_planner()
+identity = require_planner()
 
 st.title("Fra salgshistorikk til plan")
 st.write("En prototype for prognoser og planlegging av salg av friluftsprodukter.")
@@ -34,6 +36,12 @@ try:
 except (OSError, sqlite3.Error):
     st.error("Kunne ikke åpne lokal database. Kontroller skrivetilgang til data/local/.")
     st.stop()
+try:
+    plan_store = PlanStore(store)
+    show_saved_plans(plan_store)
+except (OSError, sqlite3.Error):
+    st.error("Kunne ikke åpne planlagringen. Kontroller databasen og skrivetilgang.")
+    st.stop()
 choices = st.container()
 data_panel = st.expander("Datagrunnlag og import – lagre, åpne og rette datasett")
 with data_panel:
@@ -47,6 +55,7 @@ if uploaded is not None:
     for warning in warnings:
         st.warning(warning)
     if errors:
+        reset_adjustments()
         st.error("Importen er avvist. Rett feilene i originalfilen og last opp på nytt. Ingen rader er importert.")
         for error in errors:
             st.error(error)
@@ -86,6 +95,7 @@ with choices:
     with method_column:
         method = st.selectbox("Prognosemetode", METHODS, key="scenario_method")
 history = sales.loc[sales["product_id"] == selected_product].sort_values("week_start")
+track_source(source_bytes, active_id, selected_product, method)
 
 with data_panel:
     st.caption("Lokal lagring på denne maskinen for innlogget planlegger. Originalfil og tidligere versjoner beholdes; rettelser gjelder mengde på eksisterende produktuker. Strukturelle importfeil må rettes i CSV før lagring.")
@@ -153,7 +163,7 @@ else:
         high_pct = st.number_input("Høy etterspørsel – økning (%)", min_value=0.0, max_value=1000.0, value=10.0, step=1.0, key="high_pct")
         low_pct = st.number_input("Lav etterspørsel – reduksjon (%)", min_value=0.0, max_value=100.0, value=10.0, step=1.0, key="low_pct")
         margin_pct = st.number_input("Separat sikkerhetsmargin (%)", min_value=0.0, max_value=1000.0, value=0.0, step=1.0, key="margin_pct")
-        st.caption("Prosentvalgene beholdes ved produktbytte. Planen er et utkast uten godkjenning eller permanent planlagring.")
+        st.caption("Prosentvalgene beholdes ved produktbytte. Godkjenningsutkastet nedenfor viser hele enheter før permanent lagring.")
     scenarios = calculate_scenarios(forecast_values[method], high_pct, low_pct, margin_pct)
     scenario_table = pd.DataFrame({
         "Uke": future_dates,
@@ -222,12 +232,16 @@ else:
             **{name: st.column_config.NumberColumn(format="%.1f") for name in scenario_table.columns if name != "Uke"},
         })
 
+    show_approval(plan_store, dataset_id=active_id, product_id=selected_product,
+                  product_name=product_names[selected_product], method=method,
+                  scenario=selected_scenario, high_pct=high_pct, low_pct=low_pct, margin_pct=margin_pct)
+
     with st.expander("Alle beregninger og testvinduer"):
         st.write("Glidende gjennomsnitt: siste 4 uker. Enkel eksponensiell glatting: α = 0,3, startnivå = første salgstall. Sesongnaiv: samme uke i forrige 52-ukerssyklus.")
         st.caption("Faste pedagogiske parametere, ikke optimalisert på testdata. Glidende gjennomsnitt og enkel glatting gir flate 12-ukersprognoser og modellerer ikke sesong eller trend eksplisitt.")
         st.markdown("Faglig grunnlag: [SCM200 våren 2026](https://www.himolde.no/studier/emner/log/2026/var/scm200.html). Metodene er klassiske statistiske metoder, ikke en trent KI-modell.")
         st.write("Normal = prognose. Høy = normal × (1 + økning/100). Lav = normal × (1 − reduksjon/100). Planlagt mengde = valgt scenario × (1 + margin/100).")
-        st.caption("Desimaler beholdes i beregningen; godkjent heltallsmengde kommer i et senere trinn.")
+        st.caption("Desimaler beholdes i beregningen; godkjenningsutkastet viser avrundede heltall separat.")
         st.write("Alle tre metoders fremtidsprognoser")
         st.dataframe(future.reset_index(), hide_index=True, key="all_forecasts")
         if scores is not None:
