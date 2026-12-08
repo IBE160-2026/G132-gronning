@@ -8,9 +8,12 @@
 - [x] 2026-11-07 — Permanent lagring av gyldig import, originaldata og begrunnede mengderettelser implementert (løst 2026-11-07).
 
 - [x] 2026-11-07 — Scenarioer og margin implementert (løst 2026-11-07); eksport føres separat.
-- [ ] 2026-11-07 — Innlogging og sporbar godkjenning gjenstår. [Innloggingsspesifikasjon](../../_bmad-output/implementation-artifacts/spec-innlogging-planlegger.md) utarbeidet 2026-11-14; avventer Build-kontrollpunkt før implementasjon.
+- [x] 2026-11-14 — Lokal planleggerinnlogging implementert, gjennomgått og kontrollert med 28 beståtte tester. [Innloggingsspesifikasjon](../../../_bmad-output/implementation-artifacts/spec-innlogging-planlegger.md) (løst 2026-11-17).
+- [ ] 2026-11-07 — Sporbar godkjenning gjenstår.
+- [ ] 2026-12-08 — Utkast til plangodkjenning skrevet i `_bmad-output/implementation-artifacts/spec-plangodkjenning.md`; avrunding og lagring av datagrunnlag må avklares før godkjenning og implementering.
 - [x] 2026-11-07 — Avklar KI-omfang i appen etter brukerens utsettelse av regresjon. Brukeren fastslår ingen KI-funksjonalitet i v1; KI/ML er videreutvikling i brief og prosjektplan. Dette påstår ikke faglærers godkjenning (løst 2026-11-14).
 
 - [ ] 2026-11-07 — CSV-eksport av planen gjenstår.
 - [x] 2026-11-07 — Avklar samlet designforslag før implementasjon i Streamlit. [Gjennomgang 14. november](../../outputs/designforslag/designgjennomgang.md) godkjent med «gjør anbefalingen»; arbeidsflaten implementert og testet (løst 2026-11-14).
 - [ ] 2026-11-14 [Samlet arbeidsflate](998-2026-11-14-12-22-18-designgjennomgang.md) — Visuell kontroll på smal skjerm og i lyst/mørkt tema gjenstår; nettlesertilgangen var blokkert i implementasjonsøkten.
+- [ ] 2026-11-17 [Innlogging](996-2026-11-14-13-00-51-innlogging-planlegger.md) — Manuell nettleserprøve av innlogging, utlogging og faktisk datasett-nedlasting gjenstår; verktøyet stoppet fordi aktuell nettleseradresse ikke kunne fastslås sikkert.
