@@ -6,7 +6,8 @@ import sqlite3
 import pandas as pd
 import streamlit as st
 
-from auth_ui import TOKEN_KEY
+from auth_ui import TOKEN_KEY, csv_download
+from plan_export import export_plan
 from plans import approve_plan, build_draft
 
 
@@ -40,6 +41,9 @@ def week_table(rows):
 
 
 def show_saved_plans(store):
+    saved_notice = st.session_state.pop('_plan_saved_notice', None)
+    if saved_notice:
+        st.success(f'Planen er godkjent og lagret med ID {saved_notice}.')
     with st.expander('Godkjente planer – åpne lagret snapshot'):
         try:
             plans = store.list_plans(st.session_state.get(TOKEN_KEY))
@@ -56,6 +60,8 @@ def show_saved_plans(store):
                 st.write(f"Godkjent av {snapshot['approver']} · {snapshot['approved_at']} (UTC)")
                 st.caption(f"Plan-ID: {snapshot['id']} · dataversjon: {snapshot['dataset_id']}")
                 st.dataframe(week_table(snapshot['weeks']), hide_index=True, key='approved_plan_table')
+                csv_download(export_plan(store, opened, st.session_state.get(TOKEN_KEY)),
+                             snapshot['id'], 'plan', 'Last ned godkjent plan (CSV)')
                 st.json(snapshot, expanded=False)
         except (ValueError, OSError, sqlite3.Error) as error:
             st.error(f'Kunne ikke åpne godkjente planer: {error}')
@@ -97,7 +103,8 @@ def show_approval(store, **choices):
         confirmed = st.checkbox('Jeg har kontrollert alle tolv mengder og begrunnelser og godkjenner planen.', key='plan_confirm')
         if st.button('Godkjenn og lagre planen', disabled=not valid or not confirmed):
             snapshot = approve_plan(store, st.session_state.get(TOKEN_KEY), **choices, adjustments=adjustments)
-            st.success(f"Planen er godkjent og lagret med ID {snapshot['id']}.")
             st.session_state['opened_plan_id'] = snapshot['id']
+            st.session_state['_plan_saved_notice'] = snapshot['id']
+            st.rerun()
     except (ValueError, OSError, sqlite3.Error) as error:
         st.error(f'Godkjenning mislyktes: {error}')

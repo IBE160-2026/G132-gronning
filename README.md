@@ -75,7 +75,16 @@ fra serversesjonen og godkjenningstidspunkt i UTC. Planer kan ikke redigeres
 eller overskrives i appen. Kildeversjonen og dens rettelseskjede beholdes i
 samme lokale database. Den nye SQLite-tabellen endrer ikke eksisterende datasett.
 
-CSV-eksport av godkjent snapshot er neste leveranse. Manuell nettleserprøve
+Åpne en godkjent plan og trykk «Last ned godkjent plan (CSV)». Filen inneholder
+de tolv lagrede heltallsmengdene; gjeldende utkast påvirker ikke eksporten.
+CSV bruker UTF-8, komma og feltene `plan_id,dataset_id,product_id,week_start,unit,scenario,approved_quantity`.
+Dato er `YYYY-MM-DD`, enhet er `units` og mengde er et heltall. Plan-ID og
+dataversjon knytter eksporten til godkjenningen og dens beregningsgrunnlag.
+Dette er planeksport, ikke salgshistorikk til CSV-importfeltet.
+Ved åpning i regneark bruker du tekst/CSV-import og setter `product_id`
+til tekst, slik at identifikatorer bevares som tekst fremfor å tolkes som formler.
+
+Manuell nettleserprøve
 av godkjenning/gjenåpning, smal skjerm og lyst/mørkt tema gjenstår inntil
 den er dokumentert; automatiserte UI-tester erstatter ikke visuell kontroll.
 
@@ -156,4 +165,4 @@ Hver nettleserøkt har en separat serversesjon med planleggerrolle i maksimalt
 Ingen husk meg-funksjon, selvregistrering eller passordgjenoppretting inngår.
 CSV-nedlasting leveres som en data-URI til den innloggede klienten uten en
 separat offentlig Streamlit-mediaadresse. Allerede nedlastede filer kan ikke
-kalles tilbake. Godkjenning av planer er implementert; CSV-eksport følger separat.
+kalles tilbake. Godkjente planer eksporteres med samme beskyttede nedlastingsmønster.

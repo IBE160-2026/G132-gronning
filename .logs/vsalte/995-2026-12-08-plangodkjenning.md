@@ -38,3 +38,25 @@ Sluttkjøring: 39 tester bestod på 42,062 sekunder; diffkontroll bestod.
 ### Åpne punkter
 CSV-eksport følger som neste leveranse i samme arbeidsøkt. Browser host
 er fortsatt utilgjengelig; visuell prøve og faktisk nedlasting gjenstår.
+
+## Videreføring 8. desember 2026 – eksport implementert
+
+### Oppgave og plan
+Fullfør CSV-eksport fra godkjent snapshot og test hele brukerflyten.
+
+### Resultat
+Godkjent plan kan eksporteres med sine tolv eksakte heltallsmengder,
+produkt/uke/enhet/scenario og plan-/dataversjons-ID. Filen bygger bare på
+lagret godkjenning og får ingen offentlig mediaadresse. Utkastendringer
+påvirker ikke eksporten. Uavhengig eksportgjennomgang er gjennomført;
+CSV-sitering ved intern CR er rettet og veiledning for tekstimport lagt til.
+Hele testsamlingen bestod med 41 tester på 46,032 sekunder før siste
+forbedring av umiddelbar visning etter godkjenning. De berørte plantestene
+ble kjørt på nytt etter denne forbedringen: alle 13 bestod på 28,347 sekunder.
+`git diff --check` bestod. Kode og dokumentasjon lagres i lokale commits;
+ingen ny push utføres i denne utviklingsøkten.
+
+### Åpne punkter
+Faktisk nedlastingsklikk og visuell kontroll på smal skjerm og i begge temaer
+gjenstår fordi browser host er utilgjengelig. Dette er registrert i
+issues.md og deferred-work.md; ingen visuell godkjenning påstås.

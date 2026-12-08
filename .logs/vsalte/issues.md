@@ -14,7 +14,7 @@
 - [ ] 2026-12-08 — Visuell kontroll av plangodkjenning/gjenåpning, smal skjerm og lyst/mørkt tema gjenstår; browser host er fortsatt utilgjengelig.
 - [x] 2026-11-07 — Avklar KI-omfang i appen etter brukerens utsettelse av regresjon. Brukeren fastslår ingen KI-funksjonalitet i v1; KI/ML er videreutvikling i brief og prosjektplan. Dette påstår ikke faglærers godkjenning (løst 2026-11-14).
 
-- [ ] 2026-11-07 — CSV-eksport av planen gjenstår.
+- [x] 2026-11-07 — CSV-eksport fra godkjent snapshot implementert 8. desember; tolv eksakte mengder, kilde-/plan-ID og beskyttet data-URI kontrolleres automatisk.
 - [x] 2026-11-07 — Avklar samlet designforslag før implementasjon i Streamlit. [Gjennomgang 14. november](../../outputs/designforslag/designgjennomgang.md) godkjent med «gjør anbefalingen»; arbeidsflaten implementert og testet (løst 2026-11-14).
 - [ ] 2026-11-14 [Samlet arbeidsflate](998-2026-11-14-12-22-18-designgjennomgang.md) — Visuell kontroll på smal skjerm og i lyst/mørkt tema gjenstår; nettlesertilgangen var blokkert i implementasjonsøkten.
 - [ ] 2026-11-17 [Innlogging](996-2026-11-14-13-00-51-innlogging-planlegger.md) — Manuell nettleserprøve av innlogging, utlogging og faktisk datasett-nedlasting gjenstår; verktøyet stoppet fordi aktuell nettleseradresse ikke kunne fastslås sikkert.

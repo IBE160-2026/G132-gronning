@@ -1,5 +1,6 @@
 """Tilgangsport for Streamlit, før tilgang til prosjektdata."""
 import base64
+from html import escape
 import re
 import streamlit as st
 from auth import load_account, service
@@ -46,7 +47,11 @@ def require_planner():
 
 
 def dataset_download(csv_bytes, dataset_id):
+    csv_download(csv_bytes, dataset_id, 'dataset', 'Last ned denne versjonens CSV')
+
+
+def csv_download(csv_bytes, identifier, prefix, label):
     # Filnavnet består bare av et begrenset, trygt alfabet.
-    filename = 'dataset-' + re.sub(r'[^A-Za-z0-9_-]', '', str(dataset_id))[:100] + '.csv'
+    filename = re.sub(r'[^A-Za-z0-9_-]', '', prefix) + '-' + re.sub(r'[^A-Za-z0-9_-]', '', str(identifier))[:100] + '.csv'
     encoded = base64.b64encode(csv_bytes).decode('ascii')
-    st.markdown(f'<a download="{filename}" href="data:text/csv;base64,{encoded}">Last ned denne versjonens CSV</a>', unsafe_allow_html=True)
+    st.markdown(f'<a download="{filename}" href="data:text/csv;base64,{encoded}">{escape(label)}</a>', unsafe_allow_html=True)

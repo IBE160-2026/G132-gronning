@@ -751,3 +751,13 @@ identitetskontroll, utkastbytte og databasefeil. CSV-eksport følger separat.
 Manuell nettleserprøve av godkjenning/gjenåpning, smal skjerm og temaer
 gjenstår inntil dokumentert. Finn eventuell commit med
 `git log --oneline -- plans.py`.
+
+## 8. desember 2026 – CSV fra godkjent plan
+
+`plan_export.py` eksporterer de lagrede heltallsmengdene uten ny prognose
+eller avrunding, med plan-ID og dataversjon. Nedlastingslenken vises bare
+ved en åpnet godkjenning, etter ny sesjonskontroll, som base64-data-URI.
+Endring av utkast påvirker ikke filen. CSV-sitering og den samlede flyten
+fra innlogging til gjenåpning og eksport kontrolleres automatisk.
+Faktisk klikk/nedlasting og visuell kontroll gjenstår fordi browser host
+er utilgjengelig.
