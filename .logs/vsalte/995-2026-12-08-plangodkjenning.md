@@ -135,3 +135,28 @@ Samlet sluttkontroll bestod med 42 tester på 49,139 sekunder og ren diffkontrol
 ### Åpne punkter
 Smal skjerm, begge temaer, separat økt/utlogging og gjenåpning etter
 serverrestart er fortsatt ikke manuelt bekreftet i denne prøven.
+
+## Omstart og øktkontroll 8. desember 2026
+
+### Oppgave og plan
+Brukeren ba om neste kontrollrunde: omstart, gjenåpning, utlogging, separat
+økt og visning. Stopp og start den tidligere lokale serverprosessen, prøv
+nettlesertilgang og kontroller faktisk lagret prøveplan gjennom AppTest.
+
+### Resultat
+Forrige serverøkt ble stoppet og en ny startet på 127.0.0.1:8501.
+Native inventory viste bare et minimert Edge-vindu; det tidligere appvinduet
+var lukket. Brukeren ble bedt om å åpne lokal app og la Edge være synlig.
+Ingen visuell kontroll er gjennomført i denne runden.
+
+En ny AppTest-prosess mot den faktiske lokale databasen logget inn, åpnet
+prøveplan `30aed956-33e8-4d09-a16d-dc5c288330a9` og kontrollerte plan-ID,
+tolv eksporterte mengder [25, 19, …, 19] og total 234. Etter utlogging var
+datatabeller og CSV-lenker borte. En separat ny AppTest-økt krevde innlogging.
+Ingen nye planer, dataversjoner eller rettelser ble opprettet under kontrollen.
+Første testforsøk traff Temp-tilgangsfeil i sandkassen; eskalert kjøring bestod.
+
+### Åpne punkter
+Bekreft de samme handlingene i en faktisk nettleser etter omstart, samt
+smal skjerm og lyst/mørkt tema. AppTest-resultatet er teknisk kontroll,
+ikke en visuell godkjenning eller en annen persons brukertest.

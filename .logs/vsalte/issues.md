@@ -13,6 +13,7 @@
 - [x] 2026-12-08 — Brukeren godkjente spesifikasjonen, avrunding til nærmeste heltall med 0,5 opp og eksplisitt lagret dataversjon før godkjenning.
 - [x] 2026-12-08 — Plangodkjenning og faktisk CSV-nedlasting prøvd i native Edge: prøveplan 30aed956-33e8-4d09-a16d-dc5c288330a9 med tolv mengder og total 234 kontrollert mot lagret snapshot. Feil med gamle planfelt ved scenariobytte er rettet.
 - [ ] 2026-12-08 — Smal skjerm, lyst/mørkt tema og gjenåpning etter serverrestart gjenstår fortsatt som manuell kontroll.
+- [x] 2026-12-08 — Lokal server omstartet; ny AppTest-prosess gjenåpnet faktisk lagret prøveplan med total 234. Utlogging fjernet tabeller/CSV-lenker, og separat ny AppTest-økt krevde innlogging. Visuell bekreftelse står fortsatt åpen.
 - [x] 2026-11-07 — Avklar KI-omfang i appen etter brukerens utsettelse av regresjon. Brukeren fastslår ingen KI-funksjonalitet i v1; KI/ML er videreutvikling i brief og prosjektplan. Dette påstår ikke faglærers godkjenning (løst 2026-11-14).
 
 - [x] 2026-11-07 — CSV-eksport fra godkjent snapshot implementert 8. desember; tolv eksakte mengder, kilde-/plan-ID og beskyttet data-URI kontrolleres automatisk.
