@@ -166,3 +166,42 @@ Ingen husk meg-funksjon, selvregistrering eller passordgjenoppretting inngår.
 CSV-nedlasting leveres som en data-URI til den innloggede klienten uten en
 separat offentlig Streamlit-mediaadresse. Allerede nedlastede filer kan ikke
 kalles tilbake. Godkjente planer eksporteres med samme beskyttede nedlastingsmønster.
+
+## Manuell leveringsprøve
+
+Denne prøven er en sjekkliste, ikke et bestått testresultat. Bruk medfølgende
+syntetiske data og en egen nettleserøkt. Noter dato, nettleser, kodeversjon
+(`git rev-parse HEAD`) og eventuelle avvik. Godkjenningene beholdes i den
+lokale databasen; bruk begrunnelsen «Manuell demoprøve» på ukejusteringen.
+
+1. Åpne appen uten innlogging. Bare innloggingsskjermen skal vises.
+   Logg inn med demokontoen ovenfor.
+2. Last opp `data/synthetic/sales_history_clean.csv`, trykk «Lagre datasettet»,
+   fjern opplastingen og åpne den lagrede versjonen. Noter dataversjonens ID.
+3. Velg «Telt, 2 personer» (P01), «Glidende gjennomsnitt», scenario «Høy»,
+   høyjustering 20 % og margin 10 %. Siste fire salg er 10, 19, 13 og 17;
+   prognosen er 14,75. Uavrundet plan blir 19,47 per uke, og godkjenningsutkastet
+   skal vise 19 hele enheter per uke. Prognoseukene er 29.12.2025–16.03.2026;
+   de følger datasettet, ikke dagens dato.
+4. Sett første ukes endelige mengde til 25. Uten begrunnelse skal godkjenning
+   være deaktivert. Skriv «Manuell demoprøve», kontroller alle tolv rader,
+   kryss av bekreftelsen og godkjenn. Noter plan-ID. Forventet endelig mengde
+   er 25 første uke og 19 i hver av de elleve øvrige ukene, totalt 234.
+5. Endre scenario eller margin. Åpne den lagrede godkjenningen igjen;
+   mengdene og den opprinnelige dataversjonen skal være uendret.
+6. Last ned godkjent plan. Kontroller filnavnet `plan-<plan-ID>.csv`,
+   tolv datarader, riktig plan-/dataversjons-ID og mengdene 25, 19, …, 19.
+   Ved bruk av regneark importeres produkt-ID som tekst. Ikke last planfilen
+   opp i feltet for salgshistorikk.
+7. Logg ut. Salgstall og nedlastingslenker skal forsvinne. En separat privat
+   nettleserøkt skal kreve egen innlogging. Start deretter appen på nytt,
+   logg inn og kontroller at samme godkjente plan kan åpnes og eksporteres.
+8. Prøv `sales_history_validation.csv`. Importen skal avvises med forklaring,
+   og det skal ikke være mulig å godkjenne et nytt utkast fra den ugyldige filen.
+   Tidligere godkjente planer skal fortsatt kunne åpnes.
+9. Gjenta visningskontrollen i lyst og mørkt tema og med et smalt vindu.
+   Kontroller lesbare tekster og grafer, synlige knapper og tilgang til alle
+   tolv planuker. Registrer konkret hvor du må lete eller noe er vanskelig å lese.
+
+La gjerne en annen person utføre trinnene uten muntlig hjelp. Noter hvor
+vedkommende stopper opp; bruk funnene til feilretting før leveringen.

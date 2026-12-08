@@ -60,3 +60,27 @@ ingen ny push utføres i denne utviklingsøkten.
 Faktisk nedlastingsklikk og visuell kontroll på smal skjerm og i begge temaer
 gjenstår fordi browser host er utilgjengelig. Dette er registrert i
 issues.md og deferred-work.md; ingen visuell godkjenning påstås.
+
+## Leveringskontroll 8. desember 2026
+
+### Oppgave og plan
+Brukeren ba om å gjennomføre anbefalt nettleserprøve og leveringskontroll.
+Prøv nettlesertilgang, kontroller lokal server og avhengigheter, og lag en
+gjentakbar manuell demonstrasjon hvis UI-tilgangen fortsatt er blokkert.
+
+### Resultat
+Lokal helseadresse svarte HTTP 200 med `ok`; `pip check` rapporterte ingen
+ødelagte avhengigheter. Git var rent og godkjenning/eksport pushet ved oppstart.
+Browser host var fortsatt utilgjengelig. Forsøk på å aktivere Edge via
+appstart gjenopprettet ikke vinduet; vindusvalget rapporterte fortsatt minimert.
+Ingen manuell innlogging, godkjenning eller nedlasting er derfor gjennomført.
+
+README har nå en konkret manuell prøverunde. For P01 med MA(4), høy +20 % og
+margin +10 % er prognosen 14,75, uavrundet plan 19,47 og heltallsmengden 19.
+Med første uke endret til 25 blir godkjent total 234. Dette er beregnede
+kontrollverdier fra de medfølgende dataene, ikke et visuelt testresultat.
+
+### Åpne punkter
+Brukeren må gjennomføre nettleserprøven eller gjøre nettlesertilgang mulig.
+Smal skjerm, temaer, faktisk nedlasting og en annen persons brukertest
+er fortsatt ikke bekreftet.
