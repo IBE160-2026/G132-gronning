@@ -160,3 +160,78 @@ Første testforsøk traff Temp-tilgangsfeil i sandkassen; eskalert kjøring best
 Bekreft de samme handlingene i en faktisk nettleser etter omstart, samt
 smal skjerm og lyst/mørkt tema. AppTest-resultatet er teknisk kontroll,
 ikke en visuell godkjenning eller en annen persons brukertest.
+
+## Nettleserkontroll 10. desember 2026
+
+### Oppgave
+Gjennomfør neste kontrollrunde: gjenåpning etter omstart, utlogging,
+separat økt, smal skjerm og lyst/mørkt tema.
+
+### Resultat
+Lokal server var ikke tilgjengelig ved oppstart. Startet Streamlit på nytt
+med prosjektets virtuelle Python-miljø, bundet til 127.0.0.1:8501.
+Helseadressen /_stcore/health svarte `ok` etter oppstart.
+
+Nettleserkontrollen er blokkert: cua rapporterte «The browser access host
+is unavailable» og «Computer Use native pipe is unavailable» ved begge
+inventarforsøkene. Alternativ tilkobling via @oai/sky ga samme pipe-feil.
+Ingen nettleserhandlinger eller visuell godkjenning er gjennomført.
+Ingen planer eller dataversjoner er endret. Ingen nye tester er kjørt;
+den tidligere registrerte teststatusen er ikke en kontroll av dagens oppstart.
+
+### Åpne punkter
+Gjenopprett nettleser-/PC-tilkoblingen og gjennomfør kontrollen i faktisk
+nettleser. Gjenåpning, utlogging, separat økt, smal skjerm og begge temaer
+står fortsatt åpne som visuell kontroll.
+
+## Nytt fortsettelsesforsøk 10. desember 2026
+
+Fant igjen gjenstående nettleserkontroll. Lokal helseadresse svarte ok.
+PC-inventaret virker nå og viser to Edge-vinduer med appen, men begge
+rapporterer at vinduet er minimert. Appstart og nytt vindusvalg løste
+ikke dette. Browser host er fortsatt utilgjengelig. Ingen UI-handlinger
+i appen eller visuell godkjenning er gjennomført. Brukeren må hente fram
+et Edge-vindu før nettleserkontrollen kan fortsette.
+
+
+## Faktisk nettleserkontroll 10. desember 2026
+
+Edge-vinduet ble tilgjengelig etter brukerens klargjøring. Innloggingsside
+uten data ble lest, demokonto brukt, og eksisterende prøveplan åpnet:
+30aed956-33e8-4d09-a16d-dc5c288330a9 med dataversjon
+9e376b0c-c5e5-4b0b-b734-cd933f89fedc. UI-tabellen hadde tolv rader,
+25 første uke og 19 de øvrige elleve (sum 234). Faktisk ny CSV-nedlasting
+ble bekreftet i Edge som plan-30aed956-33e8-4d09-a16d-dc5c288330a9 (1).csv.
+Denne nye filens innhold er ikke lest fra disk i denne kontrollen.
+
+Lyst og mørkt tema ble faktisk vist med lesbar plan/tabell og grafinnhold.
+Noen lange MAE-etiketter og begrunnelsestekst forkortes i tabell/graf.
+Ved 250 prosent nettleserzoom stables produkt- og metodevalgene, og
+grafen tilpasses bredden. Zoom ble satt tilbake til 100 prosent og mørkt
+tema gjenopprettet. Forsøk på fysisk vindusendring ga ikke ønsket smal
+bredde; zoomkontrollen erstatter derfor ikke en full mobilvisningsprøve.
+
+Logg ut ble trykket; UI viste deretter bare innlogging, uten datatabeller
+eller eksportlenke. En ny Edge InPrivate-økt åpnet lokal app og viste
+også bare innloggingsskjerm. Ingen nye planer eller dataversjoner opprettet.
+
+Gjenstår: fysisk smalt vindu, full visuell tilgang til alle tolv rader og
+alle kolonner i begge temaer, samt en annen persons brukertest. Ingen
+appkode endret eller tester kjørt. Resultatet er loggført uten commit/push.
+
+## Fullført smal visningskontroll 10. desember 2026
+
+Edge ble tilgjengelig i nytt vindu. Logget inn med demokonto og åpnet
+samme prøveplan, uten å opprette eller endre lagrede data. Vindusmenyens
+Størrelse med tastatur reduserte fysisk vindusbredde til omtrent 530 piksler
+ved normal zoom. Produkt- og metodevalg stables, overskrifter brytes og
+grafen tilpasses bredden i lyst og mørkt tema. Scenariofeltene stables
+under grafen. Godkjent tabell ble rullet vertikalt til 16.03.2026 og
+horisontalt til Endelig mengde i begge temaer. Første ukes mengde 25 og
+øvrige 19 ble vist. Eksportlenken er synlig. Lange begrunnelser forkortes
+i cellene; horisontal rulling er nødvendig for hele tabellen.
+
+Gjenopprettet stort vindu og mørkt tema. README og åpne punkter oppdatert.
+Ingen appkode endret; ingen nye automatiserte tester er nødvendige for
+dokumentasjonsendringen. En annen persons brukertest og nedlasting av
+originalt datasett (separat fra plan-CSV) står fortsatt åpne.

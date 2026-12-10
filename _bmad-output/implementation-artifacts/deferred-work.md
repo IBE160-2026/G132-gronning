@@ -5,3 +5,11 @@
 - source_spec: `spec-planeksport.md`
   summary: Bekreft faktisk nedlasting av godkjent plan og visuell brukerflyt i nettleser.
   evidence: Browser host er utilgjengelig 8. desember 2026. HTML-lenke, filnavn, tolv eksakte mengder og sesjonskontroll testes automatisk; faktisk nedlastingsatferd og smal skjerm/temaer må fortsatt prøves manuelt (mulig medium, ikke bekreftet feil).
+
+## Oppdatert kontrollstatus 10. desember 2026
+
+Planeksportpunktet ovenfor er lukket: faktisk plan-CSV-nedlasting, gjenåpning,
+utlogging, separat InPrivate-økt og smal visning i begge temaer er prøvd i Edge.
+Alle tolv planuker og kolonner nås ved rulling. Innloggingspunktets separate
+krav om faktisk nedlasting av originalt datasett står fortsatt åpent;
+planeksport er en annen filtype. En annen persons brukertest gjenstår.

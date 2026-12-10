@@ -43,7 +43,7 @@ bak MAE; «Hele salgshistorikken» viser alle uker og salgssummen.
 Total planlagt mengde og planrader vises med én desimal; beregningene bruker
 uavrundede verdier, så summen av avrundede rader kan avvike fra vist total.
 Appen bruker Streamlits tema, som velges under menyen øverst til høyre →
-Settings → Theme. Kolonnene stables på smal skjerm.
+Theme (System, Light eller Dark). Kolonnene stables på smal skjerm.
 
 CSV-opplasting krever UTF-8, komma og kolonnene i denne rekkefølgen:
 `product_id,week_start,quantity_sold,unit`. Dato er mandag i format
@@ -84,9 +84,13 @@ Dette er planeksport, ikke salgshistorikk til CSV-importfeltet.
 Ved åpning i regneark bruker du tekst/CSV-import og setter `product_id`
 til tekst, slik at identifikatorer bevares som tekst fremfor å tolkes som formler.
 
-Manuell nettleserprøve
-av godkjenning/gjenåpning, smal skjerm og lyst/mørkt tema gjenstår inntil
-den er dokumentert; automatiserte UI-tester erstatter ikke visuell kontroll.
+Manuell prøve i Edge er dokumentert 8.–10. desember 2026: godkjenning,
+gjenåpning etter serveromstart, faktisk plan-CSV-nedlasting, utlogging og
+innloggingskrav i separat InPrivate-økt. Visningen er kontrollert i lyst og
+mørkt tema ved omtrent 530 pikslers vindusbredde. Alle tolv planuker og
+tabellkolonner nås ved vertikal og horisontal rulling inne i tabellen.
+Lange begrunnelser forkortes i cellene. En annen persons brukertest gjenstår.
+Se sesjonsloggen i `.logs/vsalte/995-2026-12-08-plangodkjenning.md`.
 
 ## Lagring av dataversjoner
 
