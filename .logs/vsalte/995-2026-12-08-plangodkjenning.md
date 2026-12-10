@@ -235,3 +235,16 @@ Gjenopprettet stort vindu og mørkt tema. README og åpne punkter oppdatert.
 Ingen appkode endret; ingen nye automatiserte tester er nødvendige for
 dokumentasjonsendringen. En annen persons brukertest og nedlasting av
 originalt datasett (separat fra plan-CSV) står fortsatt åpne.
+
+## Originaldatasett lastet ned og kontrollert 10. desember 2026
+
+Åpnet datagrunnlag i Edge og valgte originalversjon
+`9e376b0c-c5e5-4b0b-b734-cd933f89fedc`. Trykket «Åpne valgt versjon» og
+«Last ned denne versjonens CSV». Edge bekreftet filen
+`dataset-9e376b0c-c5e5-4b0b-b734-cd933f89fedc.csv` i nedlastingslisten.
+Leste den faktiske filen fra Downloads og sammenlignet med csv-BLOB i
+SQLite via read-only-tilkobling. Eksakt bytesamsvar: 12 518 byte,
+520 datarader og fem produkter. Dataversjonen har ingen forelder.
+SHA-256: `a430600bb92715e259b0125cbfe574bfc4a28bc6f4de3dad7f7d383d13b5f22b`.
+Ingen nye datasett, rettelser eller planer opprettet. En annen persons
+brukertest gjenstår; denne kontrollen erstatter ikke det.

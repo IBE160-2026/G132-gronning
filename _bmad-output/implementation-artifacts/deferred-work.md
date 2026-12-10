@@ -13,3 +13,8 @@ utlogging, separat InPrivate-økt og smal visning i begge temaer er prøvd i Edg
 Alle tolv planuker og kolonner nås ved rulling. Innloggingspunktets separate
 krav om faktisk nedlasting av originalt datasett står fortsatt åpent;
 planeksport er en annen filtype. En annen persons brukertest gjenstår.
+
+Senere kontroll samme dag lukket også datasett-nedlastingen: originalversjon
+`9e376b0c-c5e5-4b0b-b734-cd933f89fedc` ble åpnet i Edge og faktisk lastet
+ned som `dataset-9e376b0c-c5e5-4b0b-b734-cd933f89fedc.csv`. Filen i Downloads
+var byteidentisk med SQLite-originalen: 12 518 byte, 520 datarader, fem produkter.
