@@ -46,7 +46,8 @@ class PlanViewTest(unittest.TestCase):
         self.assertEqual(invalid_preview.iloc[0]['Ukejustering'], 10)
         app.text_input(key=f'plan_reason_{week}').set_value('Kampanje').run()
         app.checkbox(key='plan_confirm').check().run()
-        app.text_input(key=f'plan_reason_{week}').set_value('Kontrollert kampanje').run()
+        reason = 'Kontrollert kampanje med avtalt levering og begrunnet ekstra behov. ' * 6
+        app.text_input(key=f'plan_reason_{week}').set_value(reason).run()
         self.assertFalse(app.checkbox(key='plan_confirm').value)
         app.checkbox(key='plan_confirm').check().run()
         button(app, 'Godkjenn og lagre planen').click().run()
@@ -68,6 +69,13 @@ class PlanViewTest(unittest.TestCase):
         button(reopened, 'Åpne godkjent plan').click().run()
         table = next(f.value for f in reopened.dataframe if 'Endelig mengde' in f.value.columns and 'Begrunnelse' in f.value.columns)
         self.assertEqual(table.iloc[0]['Endelig mengde'], quantity)
+        text_rows = [item.value for item in reopened.text if 'stykk\nBegrunnelse:' in item.value]
+        self.assertEqual(len(text_rows), 12)
+        self.assertIn(f'{week}: {quantity} stykk\nBegrunnelse: {reason.strip()}', text_rows)
+        expected_text = [f"{row['week_start']}: {row['quantity']} stykk\nBegrunnelse: "
+                         + (reason.strip() if i == 0 else 'Ingen ukejustering.')
+                         for i, row in enumerate(plans[0]['weeks'])]
+        self.assertEqual(text_rows, expected_text)
         upload = BytesIO(b'product_id,week_start,quantity_sold,unit\nX,2024-01-01,2,units\n')
         upload.name = 'short.csv'
         with patch('streamlit.file_uploader', return_value=upload):

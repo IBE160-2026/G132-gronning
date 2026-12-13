@@ -83,7 +83,7 @@ garanti for karakter. Den dekker ikke rapportkravene for del 2.
 | Prosess og KI-styring | 30 % | Historikk, specs og logger finnes. README bør gi en tydelig vei til konkrete beslutninger og rettelser av KI-forslag. Ikke framstill oppsummeringer som ordrette prompts. |
 | Funksjonalitet og omfang | 20 % | Kjerneflytene er testet. Endringen fra bred MRP II-/KI-ambisjon til lokal v1 er dokumentert; må sammenholdes med godkjent proposal. |
 | Kvalitetssikring og testing | 15 % | 42 tester bestod 13. desember, manuelle prøver og synkroniseringsfeil/retting er loggført. Ett tidligere oppstartstidsavbrudd er også oppgitt. |
-| Design og brukeropplevelse | 10 % | Begge temaer og smal visning prøvd. Full tastatur- og tilgjengelighetskontroll er ikke dokumentert. |
+| Design og brukeropplevelse | 10 % | Begge temaer og smal visning prøvd. Tastaturinnlogging og Enter på tekstpanelet prøvd 13. desember; godkjent plan har tekstalternativ. Full tastaturflyt, skjermleser og målt kontrast gjenstår. Se docs/tilgjengelighet.md. |
 | Kodekvalitet og arkitektur | 10 % | Egen Friluft-arkitektur er dokumentert fra kildekoden og uavhengig kontrollert. technology.md er merket som ekstern historisk referanse. |
 | README og kjørbarhet | 10 % | README har moduloversikt og lenker til prosess/arkitektur. Ren installasjon, oppstart og 42 tester bestod; se kontrollen nedenfor. |
 | Ryddighet i repoet | 5 % | Lokale databaser, miljø og tmp/ er ignorert. Ingen slike artefakter er sporet. Avgrenset historikksøk etter vanlige nøkkelformater ga ingen treff; ingen fullstendig sikkerhetsrevisjon påstås. |

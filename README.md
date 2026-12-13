@@ -14,6 +14,12 @@ commit-lenker, berørte filer og hjelp til å finne endringer ved feil.
 
 ## Finn fram som sensor
 
+Start gjerne med [beviskartet fra beslutninger til kode og tester](docs/prosess-og-kravbevis.md).
+Det viser konkrete iterasjoner og omfangsendringer, og skiller dokumenterte
+fakta fra manglende proposal-godkjenning og sparsomme brukertestopplysninger.
+Se også [avgrenset tilgjengelighetskontroll](docs/tilgjengelighet.md) for
+utførte tastaturprøver, tekstalternativet og hva som ennå ikke er testet.
+
 | Hva du vil kontrollere | Start her |
 |---|---|
 | Avtalt omfang og avgrensninger | [Produktbrief](_bmad-output/planning-artifacts/briefs/brief-ai-mrp-ii-2026-09-22/forecaster%20demand/brief.md) og [beregningsregler](_bmad-output/planning-artifacts/briefs/brief-ai-mrp-ii-2026-09-22/addendum.md) |
@@ -128,6 +134,10 @@ prosenter, avrundingsregel, tolv eksakte mengder og begrunnelser samt godkjenner
 fra serversesjonen og godkjenningstidspunkt i UTC. Planer kan ikke redigeres
 eller overskrives i appen. Kildeversjonen og dens rettelseskjede beholdes i
 samme lokale database. Den nye SQLite-tabellen endrer ikke eksisterende datasett.
+
+Under «Les ukemengder og begrunnelser som tekst» vises samme godkjente plan
+som vanlig tekst. Her kan alle tolv mengder og hele begrunnelsene leses
+uten å bruke datarutenettet eller utvide avkortede tabellceller.
 
 Åpne en godkjent plan og trykk «Last ned godkjent plan (CSV)». Filen inneholder
 de tolv lagrede heltallsmengdene; gjeldende utkast påvirker ikke eksporten.

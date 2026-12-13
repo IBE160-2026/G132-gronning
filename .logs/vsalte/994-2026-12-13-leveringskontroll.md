@@ -55,3 +55,31 @@ Ingen lokale miljøer/databaser/byggeartefakter er sporet i Git. Et avgrenset
 historikksøk etter vanlige nøkkelformater og private nøkkelblokker ga ingen
 treff. Dette er ikke en fullstendig sikkerhetsrevisjon. tmp/ ignoreres.
 Ingen appkode eller refleksjonsnotat er endret.
+
+## Styrket sporbarhet og tekstalternativ for godkjent plan
+
+Etter brukerens ønske om forbedringer er docs/prosess-og-kravbevis.md
+skrevet med lenker til faktiske commits, specs, kode og tester. Kartet
+skiller historisk ambisjon fra levert v1 og påstår ikke at faglærer har
+godkjent bortvalg av ML. Separat godkjent proposal er fortsatt ikke funnet.
+
+plan_ui.py har et nytt tekstalternativ som viser alle tolv godkjente
+ukemengder og hele begrunnelser fra samme snapshot som tabellen.
+Gjenåpningstesten bruker nå en lang begrunnelse og kontrollerer alle tolv
+tekstlinjer. Fem berørte plantester bestod på 23,182 sekunder.
+
+Faktisk Edge-prøve: Tab/innskriving/Enter gjennomførte demoinnlogging.
+Tekstalternativet ble åpnet for en eksisterende godkjent plan ved omtrent
+530 pikslers vindusbredde i mørkt tema. Alle tolv uker fantes i
+tilgjengelighetstreet. Enter lukket og åpnet panelet etter at det fikk
+fokus. Full tastaturflyt, skjermleser og målt kontrast er ikke kontrollert;
+disse begrensningene står i docs/tilgjengelighet.md. Ingen lagrede data
+ble opprettet eller endret. Refleksjonsnotatet er fortsatt urørt.
+
+Uavhengig gjennomgang ga fem forbedringspunkter: presisert opprinnelig
+MVP-avgrensning og faglærertilbakemelding, styrket kontroll av alle tolv
+tekstlinjer og lagt til direkte bevislenker for rapportert brukertest.
+Visuell langtekstprøve og full tilgjengelighetskontroll er ærlig avgrenset
+og ført videre som åpent arbeid. Alle 42 tester bestod på 48,911 sekunder;
+etter presisering av tekstforventningene bestod den ene endrede testen
+på 7,294 sekunder. Lenkekontroll og diffkontroll bestod.

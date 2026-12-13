@@ -18,3 +18,7 @@ Senere kontroll samme dag lukket også datasett-nedlastingen: originalversjon
 `9e376b0c-c5e5-4b0b-b734-cd933f89fedc` ble åpnet i Edge og faktisk lastet
 ned som `dataset-9e376b0c-c5e5-4b0b-b734-cd933f89fedc.csv`. Filen i Downloads
 var byteidentisk med SQLite-originalen: 12 518 byte, 520 datarader, fem produkter.
+
+- source_spec: `spec-sporbar-leveranse.md`
+  summary: Fullfør tastaturflyt, skjermleser-/kontrastkontroll og visuell prøve med en lang begrunnelse i godkjent plans tekstalternativ.
+  evidence: Innlogging med tastatur og Enter på tekstpanelet er faktisk prøvd. Lang begrunnelse og tolv tekstlinjer er automatisk kontrollert. Visuell langtekstprøve i nettleser er ikke utført; ingen påstand om full tilgjengelighetsgodkjenning.

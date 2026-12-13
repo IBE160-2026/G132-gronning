@@ -61,6 +61,10 @@ def show_saved_plans(store):
                 st.write(f"Godkjent av {snapshot['approver']} · {snapshot['approved_at']} (UTC)")
                 st.caption(f"Plan-ID: {snapshot['id']} · dataversjon: {snapshot['dataset_id']}")
                 st.dataframe(week_table(snapshot['weeks']), hide_index=True, key='approved_plan_table')
+                with st.expander('Les ukemengder og begrunnelser som tekst'):
+                    st.caption('Samme lagrede plan som i tabellen. Her vises hele begrunnelsen for hver uke.')
+                    for row in snapshot['weeks']:
+                        st.text(f"{row['week_start']}: {row['quantity']} stykk\nBegrunnelse: {row['reason'] or 'Ingen ukejustering.'}")
                 csv_download(export_plan(store, opened, st.session_state.get(TOKEN_KEY)),
                              snapshot['id'], 'plan', 'Last ned godkjent plan (CSV)')
                 st.json(snapshot, expanded=False)
