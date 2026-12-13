@@ -23,4 +23,6 @@
 
 - [x] 2026-12-08 — Innlogging bekreftet i native Edge. Punktet fra 17. november gjelder fortsatt utlogging og faktisk datasett-nedlasting; godkjent plan-CSV er separat kontrollert.
 
-- [ ] 2026-12-10 — La en annen person gjennomføre den manuelle leveringsprøven uten muntlig hjelp. Noter hvor personen stopper opp.
+- [x] 2026-12-10 — Brukeren bekrefter 13. desember at en annen person gjennomførte alle oppgavene og at det gikk fint. Ingen detaljerte observasjoner eller opplysninger om hjelp er registrert; se brukertest.md.
+
+- [ ] 2026-12-13 — Ferdigstill personlig refleksjonsrapport som `.md` og lever i WISEflow 15. desember. Eksakt klokkeslett og eventuelle øvrige rapportkrav må sjekkes i WISEflow/oppgaveteksten.
