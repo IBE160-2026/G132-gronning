@@ -27,6 +27,7 @@ __pycache__/
 .tox/
 .nox/
 .ipynb_checkpoints/
+tmp/
 data/local/
 pip-wheel-metadata/
 

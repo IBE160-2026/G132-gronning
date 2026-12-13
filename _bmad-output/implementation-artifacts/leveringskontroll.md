@@ -30,11 +30,14 @@ Eksakt fristklokkeslett og eventuell lengdegrense er ikke oppgitt.
   på 71,610 sekunder utenfor sandkassen. Første eskalerte kjøring hadde
   ett oppstartstidsavbrudd; de tre innloggingstestene og deretter hele
   samlingen bestod ved ny kjøring uten kodeendringer.
-- [ ] Sammenhold ferdig funksjonalitet med avtalte v1-krav og oppgitte fagkrav.
+- [x] Ferdig funksjonalitet kartlagt mot avtalt v1 og de sju kriteriene
+  i sensorveiledningen nedenfor. Opprinnelig godkjent proposal er ikke
+  kontrollert som et separat dokument; godkjenning av redusert omfang påstås ikke.
 - [x] Lokal helseadresse svarte `ok` 13. desember, `pip check` fant ingen
   ødelagte avhengigheter. README beskriver oppstart, demokonto og ingen
   nødvendige API-nøkler. Ingen ny installasjon på en annen maskin er prøvd.
-- [ ] Commit og push av sluttendringene; kontroller synkronisert Git-status.
+- [x] Dokumentasjonsretting og ren installasjonsprøve inngår i sluttleveransen.
+  Commit og synkronisering kontrolleres ved avsluttende Git-status.
 
 ## Refleksjonsrapport etter ferdig app
 
@@ -67,3 +70,42 @@ Dette er ikke en bekreftelse på faglærers godkjenning av endret omfang.
 Avgrensninger som må beskrives ærlig: syntetiske data, lokal demoinnlogging,
 ingen KI-funksjonalitet i appens v1, ingen produksjonsklar offentlig tjeneste
 og ingen garanti for prognosekvalitet på reelle bedriftsdata.
+
+## Kontroll mot sensorveiledning del 1, 13. desember
+
+Kilde: brukerens lokale PDF «Sensorveiledning IBE160 - Del 1 applikasjon og
+prosess.pdf», sju sider. Vektene nedenfor gjelder internt i del 1 (70 % av
+samlet karakter). Veiledningen er et grunnlag for faglig skjønn, ikke en
+garanti for karakter. Den dekker ikke rapportkravene for del 2.
+
+| Kriterium | Vekt | Foreløpig kontroll og gjenstående arbeid |
+|---|---|---|
+| Prosess og KI-styring | 30 % | Historikk, specs og logger finnes. README bør gi en tydelig vei til konkrete beslutninger og rettelser av KI-forslag. Ikke framstill oppsummeringer som ordrette prompts. |
+| Funksjonalitet og omfang | 20 % | Kjerneflytene er testet. Endringen fra bred MRP II-/KI-ambisjon til lokal v1 er dokumentert; må sammenholdes med godkjent proposal. |
+| Kvalitetssikring og testing | 15 % | 42 tester bestod 13. desember, manuelle prøver og synkroniseringsfeil/retting er loggført. Ett tidligere oppstartstidsavbrudd er også oppgitt. |
+| Design og brukeropplevelse | 10 % | Begge temaer og smal visning prøvd. Full tastatur- og tilgjengelighetskontroll er ikke dokumentert. |
+| Kodekvalitet og arkitektur | 10 % | Egen Friluft-arkitektur er dokumentert fra kildekoden og uavhengig kontrollert. technology.md er merket som ekstern historisk referanse. |
+| README og kjørbarhet | 10 % | README har moduloversikt og lenker til prosess/arkitektur. Ren installasjon, oppstart og 42 tester bestod; se kontrollen nedenfor. |
+| Ryddighet i repoet | 5 % | Lokale databaser, miljø og tmp/ er ignorert. Ingen slike artefakter er sporet. Avgrenset historikksøk etter vanlige nøkkelformater ga ingen treff; ingen fullstendig sikkerhetsrevisjon påstås. |
+
+## Ren installasjonsprøve og dokumentasjonsretting
+
+Gjennomført 13. desember 2026. Laget nytt Python-miljø uten systempakker,
+installerte kun `requirements.txt` med pip og pakket ut committet kildekode
+fra Git i en separat mappe uten eksisterende lokal database. Nye avhengigheter:
+Python 3.14.7, Streamlit 1.68.0, pandas 3.1.2 og Altair 6.4.0.
+`pip check` rapporterte ingen ødelagte avhengigheter. Alle 42 tester bestod
+på 48,828 sekunder i den separate kopien. Streamlit startet på 127.0.0.1:8502
+(egen port for å unngå den åpne appen), og helseadressen svarte `ok`.
+Dette var ikke en ny visuell nettleserprøve eller test på en annen maskin.
+Temp-/nettverkstilgang krevde kjøring utenfor sandkassen.
+
+README har nå mappeoversikt, prosesslenker, konkrete eksempler på KI-styring
+og kjente avgrensninger. Tolv lokale lenker ble kontrollert uten manglende
+mål før lenken til denne kontrollen ble lagt til. Ny arkitektur beskriver
+eksisterende kode, ikke en plan som påstås å ha vært skrevet før utvikling.
+To uavhengige gjennomganger fant én presisering av avhengighetsdiagrammet;
+den ble rettet. Arkitekturlint bestod uten funn.
+
+Ingen appkode eller refleksjonsrapport er endret. Bevar faktisk historikk;
+ikke konstruer tidligere prompts, samarbeid eller godkjenninger i etterkant.

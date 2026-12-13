@@ -4,8 +4,54 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
+Friluft er en lokal prototype for en etterspørselsplanlegger som vil gå fra
+ukentlig salgshistorikk til en godkjent tolvukersplan. Appen er utviklet med
+KI-assistanse; selve v1-appen bruker klassiske prognosemetoder og krever
+ingen KI-tjeneste eller API-nøkkel.
+
 Se [endringsoversikten](ENDRINGSLOGG.md) for historikk fra prosjektstart,
 commit-lenker, berørte filer og hjelp til å finne endringer ved feil.
+
+## Finn fram som sensor
+
+| Hva du vil kontrollere | Start her |
+|---|---|
+| Avtalt omfang og avgrensninger | [Produktbrief](_bmad-output/planning-artifacts/briefs/brief-ai-mrp-ii-2026-09-22/forecaster%20demand/brief.md) og [beregningsregler](_bmad-output/planning-artifacts/briefs/brief-ai-mrp-ii-2026-09-22/addendum.md) |
+| Faktisk arkitektur og modulansvar | [Friluft-arkitekturen](_bmad-output/planning-artifacts/architecture/architecture-G132-gronning-2026-12-13/ARCHITECTURE-SPINE.md) |
+| Designvalg | [Designgjennomgang](outputs/designforslag/designgjennomgang.md) |
+| Konkrete utviklings- og testbevis | [Godkjenning, eksport og nettleserprøver](.logs/vsalte/995-2026-12-08-plangodkjenning.md) og [sluttkontroll 13. desember](.logs/vsalte/994-2026-12-13-leveringskontroll.md) |
+| Brukertest og resterende leveringsarbeid | [Brukertest](_bmad-output/implementation-artifacts/brukertest.md) og [leveringskontroll](_bmad-output/implementation-artifacts/leveringskontroll.md) |
+
+Prosessloggene er oppsummeringer av arbeidet, ikke fullstendige ordrette
+KI-samtaler. Konkrete eksempler på styring og korrigering av KI-assistert arbeid:
+
+- [Avgrensning av v1 uten KI i appen](.logs/vsalte/997-2026-11-14-12-52-53-v1-uten-ki.md):
+  brukerens beslutning avgrenset den opprinnelige MRP II-/KI-ambisjonen.
+  Dette påstår ikke faglærers godkjenning av endringen.
+- [Godkjenningsspesifikasjonen](_bmad-output/implementation-artifacts/spec-plangodkjenning.md)
+  fastsatte eksplisitt lagret kilde og avrunding før implementering;
+  implementasjonen kom i commit `491caf8`.
+- [Feilen med gamle planfelt](_bmad-output/implementation-artifacts/spec-nullstill-planfelt.md)
+  ble funnet i faktisk nettleserbruk etter automatiserte kontroller.
+  Commit `0d84cb9` rettet synkronisering av klientverdier og la til regresjonskontroll.
+  Hendelsen viser hvorfor automatiserte tester og manuell prøving ble kombinert.
+
+## Mappe- og moduloversikt
+
+| Fil eller mappe | Ansvar |
+|---|---|
+| `app.py` | Streamlit-arbeidsflate, produktvalg, import og koordinering |
+| `sales_data.py`, `forecasting.py`, `scenarios.py` | Validering, prognoser, MAE, scenario og margin |
+| `auth.py`, `auth_ui.py` | Lokal konto, serversesjon, innloggingsskjerm og CSV-lenker |
+| `storage.py` | Originaldata og uforanderlige rettelsesversjoner i SQLite |
+| `plans.py`, `plan_storage.py`, `plan_ui.py`, `plan_export.py` | Godkjenningsregler, snapshot, UI og eksport |
+| `data/synthetic/` | Medfølgende testdata, produktkatalog og generator |
+| `tests/` | Beregnings-, lagrings-, tilgangs- og automatiserte UI-tester |
+| `_bmad-output/`, `.logs/`, `outputs/` | Krav, spesifikasjoner, prosessbevis og design |
+| `data/local/`, `.venv/`, `tmp/` | Lokal database, miljø og arbeidsfiler; ignoreres av Git |
+
+`technology.md` under arkitekturmappen er en tydelig merket ekstern
+historisk referanse til et annet prosjekt. Den er ikke Frilufts arkitektur.
 
 ## Medlemmer
 
@@ -23,6 +69,14 @@ python -m venv .venv
 
 Åpne adressen som vises i terminalen, vanligvis http://localhost:8501.
 Stopp serveren med `Ctrl+C`. Ved neste oppstart trenger du bare den siste kommandoen.
+
+Ren installasjon ble prøvd 13. desember 2026 med Python 3.14.7 på Windows,
+Streamlit 1.68.0, pandas 3.1.2 og Altair 6.4.0, installert med kommandoen
+ovenfor i et nytt miljø. En separat kopi fra Git startet uten eksisterende
+database, helseadressen svarte `ok`, og alle 42 tester bestod på 48,828
+sekunder. Dette er en kontroll på samme maskin, ikke en prøve på alle
+Python-versjoner eller operativsystemer. Se også
+[leveringskontrollen](_bmad-output/implementation-artifacts/leveringskontroll.md).
 
 Appen viser en produktvelger, salgsgraf, tabell og total solgt mengde for fem
 friluftsprodukter over 104 uker. Du kan også laste opp egen CSV og sammenligne
@@ -89,7 +143,9 @@ gjenåpning etter serveromstart, faktisk plan-CSV-nedlasting, utlogging og
 innloggingskrav i separat InPrivate-økt. Visningen er kontrollert i lyst og
 mørkt tema ved omtrent 530 pikslers vindusbredde. Alle tolv planuker og
 tabellkolonner nås ved vertikal og horisontal rulling inne i tabellen.
-Lange begrunnelser forkortes i cellene. En annen persons brukertest gjenstår.
+Lange begrunnelser forkortes i cellene. Brukeren bekrefter 13. desember at
+en annen person gjennomførte alle testoppgavene og at det gikk fint;
+detaljerte observasjoner og eventuell hjelp er ikke registrert.
 Se sesjonsloggen i `.logs/vsalte/995-2026-12-08-plangodkjenning.md`.
 
 ## Lagring av dataversjoner

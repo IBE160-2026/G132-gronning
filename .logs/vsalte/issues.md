@@ -13,7 +13,7 @@
 - [x] 2026-12-08 — Brukeren godkjente spesifikasjonen, avrunding til nærmeste heltall med 0,5 opp og eksplisitt lagret dataversjon før godkjenning.
 - [x] 2026-12-08 — Plangodkjenning og faktisk CSV-nedlasting prøvd i native Edge: prøveplan 30aed956-33e8-4d09-a16d-dc5c288330a9 med tolv mengder og total 234 kontrollert mot lagret snapshot. Feil med gamle planfelt ved scenariobytte er rettet.
 - [x] 2026-12-08 — Gjenåpning etter serverrestart og smal visning i begge temaer bekreftet i Edge 10. desember 2026. Alle tolv uker og kolonner er tilgjengelige ved rulling.
-- [x] 2026-12-08 — Lokal server omstartet; ny AppTest-prosess gjenåpnet faktisk lagret prøveplan med total 234. Utlogging fjernet tabeller/CSV-lenker, og separat ny AppTest-økt krevde innlogging. Visuell bekreftelse står fortsatt åpen.
+- [x] 2026-12-08 — Lokal server omstartet; ny AppTest-prosess gjenåpnet faktisk lagret prøveplan med total 234. Utlogging fjernet tabeller/CSV-lenker, og separat ny AppTest-økt krevde innlogging. Visuell bekreftelse ble fullført 10. desember.
 - [x] 2026-11-07 — Avklar KI-omfang i appen etter brukerens utsettelse av regresjon. Brukeren fastslår ingen KI-funksjonalitet i v1; KI/ML er videreutvikling i brief og prosjektplan. Dette påstår ikke faglærers godkjenning (løst 2026-11-14).
 
 - [x] 2026-11-07 — CSV-eksport fra godkjent snapshot implementert 8. desember; tolv eksakte mengder, kilde-/plan-ID og beskyttet data-URI kontrolleres automatisk.
@@ -21,7 +21,7 @@
 - [x] 2026-11-14 [Samlet arbeidsflate](998-2026-11-14-12-22-18-designgjennomgang.md) — Smalt vindu og begge temaer kontrollert 10. desember 2026: grafen tilpasses, valg stables og plantabellen kan rulles i begge retninger.
 - [x] 2026-11-17 [Innlogging](996-2026-11-14-13-00-51-innlogging-planlegger.md) — Innlogging, utlogging og faktisk datasett-nedlasting kontrollert i Edge senest 10. desember 2026. Nedlastet original er byteidentisk med lagret original: 12 518 byte, 520 datarader, fem produkter.
 
-- [x] 2026-12-08 — Innlogging bekreftet i native Edge. Punktet fra 17. november gjelder fortsatt utlogging og faktisk datasett-nedlasting; godkjent plan-CSV er separat kontrollert.
+- [x] 2026-12-08 — Innlogging bekreftet i native Edge. Utlogging og faktisk originaldatasett-nedlasting ble fullført 10. desember; godkjent plan-CSV er separat kontrollert.
 
 - [x] 2026-12-10 — Brukeren bekrefter 13. desember at en annen person gjennomførte alle oppgavene og at det gikk fint. Ingen detaljerte observasjoner eller opplysninger om hjelp er registrert; se brukertest.md.
 

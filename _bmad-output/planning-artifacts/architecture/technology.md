@@ -1,4 +1,12 @@
-# Website V2 – arkitektur, teknologi og nøkler
+# Ekstern referanse: Website V2
+
+> Dette dokumentet beskriver et annet prosjekt, Pytagoras Forlag. Det er
+> bevart som historisk teknologireferanse og er ikke arkitekturen eller
+> installasjonsoppskriften for Friluft. Ingen tjenester, API-nøkler eller
+> teknologikrav nedenfor kreves for å kjøre denne innleveringen.
+>
+> Frilufts faktiske arkitektur er dokumentert i
+> [ARCHITECTURE-SPINE.md](architecture-G132-gronning-2026-12-13/ARCHITECTURE-SPINE.md).
 
 Oversikt over `pytagoras-website-v2` (Pytagoras Forlag), skrevet for å kunne gjenskape oppsettet for en annen nettside.
 Hentet fra koden og dokumentasjonen i repoet (`pyproject.toml`, `package.json`, `.env.example`-filene,
