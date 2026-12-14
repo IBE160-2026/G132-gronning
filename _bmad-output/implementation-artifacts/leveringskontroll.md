@@ -20,6 +20,21 @@ Gjengitt fra meldingen brukeren delte 13. desember:
 
 Eksakt fristklokkeslett og eventuell lengdegrense er ikke oppgitt.
 
+## Siste oppfølging 14. desember
+
+- Forbedret veiledning og metodepresentasjon ligger på GitHub i commit
+  `6e1c219bca466677289e6123728426f292984580`. Alle 43 tester bestod etter
+  endringene på 46,790 sekunder.
+- Ny faktisk Edge-prøve gjennomførte metodevalg, åpning av lagret grunnlag,
+  begrunnet ukejustering, godkjenning, eksplisitt gjenåpning, CSV-nedlasting
+  og utlogging. CSV-feltene i alle tolv rader stemte med lagret plan.
+  Se [siste appkontroll](../../.logs/vsalte/991-2026-12-14-siste-appkontroll.md).
+- Kontrastpar og langtekst er kontrollert med avgrensningene i
+  [tilgjengelighetskontrollen](../../docs/tilgjengelighet.md). Full
+  tastaturflyt og skjermleserprøve er fortsatt åpne punkter.
+- Refleksjonsrapporten gjenstår. Studentens egne erfaringer er etterspurt.
+  Opprinnelig godkjent omfang og senere bortvalg av ML må fortsatt avklares.
+
 ## Før appen regnes som ferdig
 
 - [x] Tidligere faktisk nettleserprøve av godkjenning, gjenåpning, eksport,
