@@ -58,6 +58,9 @@ def show_saved_plans(store):
             opened = st.session_state.get('opened_plan_id')
             if opened:
                 snapshot = store.get(opened, st.session_state.get(TOKEN_KEY))
+                st.markdown('**Lagret godkjent plan – separat fra utkastet nedenfor**')
+                st.caption(f"{snapshot['product_name']} · {snapshot['method']} · {snapshot['scenario']}. "
+                           'Nye valg i utkastet endrer ikke denne planen. Last ned CSV nedenfor for å eksportere.')
                 st.write(f"Godkjent av {snapshot['approver']} · {snapshot['approved_at']} (UTC)")
                 st.caption(f"Plan-ID: {snapshot['id']} · dataversjon: {snapshot['dataset_id']}")
                 st.dataframe(week_table(snapshot['weeks']), hide_index=True, key='approved_plan_table')
@@ -74,6 +77,8 @@ def show_saved_plans(store):
 
 def show_approval(store, **choices):
     st.subheader('Godkjenn planen')
+    st.caption('Utkast – ikke lagret som godkjent plan. Kontroller mengdene og bekreft før du lagrer. '
+               'Etter godkjenning finner du planen og CSV-eksporten under «Godkjente planer» øverst.')
     if not choices['dataset_id']:
         st.info('Lagre datasettet og åpne den lagrede versjonen før godkjenning. Fjern eventuell opplasting.')
         return

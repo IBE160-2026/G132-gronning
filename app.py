@@ -22,6 +22,9 @@ identity = require_planner()
 st.title("Fra salgshistorikk til plan")
 st.write("En prototype for prognoser og planlegging av salg av friluftsprodukter.")
 st.info("Appen er under utvikling. De medfølgende eksempeldataene er syntetiske øvingsdata.")
+st.markdown("**Slik lager du en plan:** 1. Velg og lagre datagrunnlag → "
+            "2. Vurder metode → 3. Juster scenario og mengder → 4. Godkjenn og eksporter.")
+st.caption("Jobb med utkastet nedenfor. Tidligere godkjente planer åpnes separat og endres ikke av nye valg.")
 data_directory = Path(__file__).resolve().parent / "data" / "synthetic"
 try:
     products = pd.read_csv(data_directory / "products.csv")
@@ -96,6 +99,13 @@ with choices:
         method = st.selectbox("Prognosemetode", METHODS, key="scenario_method")
 history = sales.loc[sales["product_id"] == selected_product].sort_values("week_start")
 track_source(source_bytes, active_id, selected_product, method)
+if active_id:
+    st.caption("Datagrunnlag lagret · Utkastet er ikke godkjent. Neste steg: vurder metode og juster planen nedenfor.")
+else:
+    st.info("Datagrunnlaget er ikke lagret som aktiv versjon. Du kan utforske prognosene nå. "
+            "Før godkjenning: åpne «Datagrunnlag og import», velg «Lagre datasettet» "
+            "og fjern eventuell opplastet fil for å bruke den lagrede versjonen.")
+method_review = st.container()
 
 with data_panel:
     st.caption("Lokal lagring på denne maskinen for innlogget planlegger. Originalfil og tidligere versjoner beholdes; rettelser gjelder mengde på eksisterende produktuker. Strukturelle importfeil må rettes i CSV før lagring.")
@@ -205,26 +215,46 @@ else:
         if scenario_table["Normal (stykk)"].equals(scenario_table["Planlagt mengde (stykk)"]):
             st.caption("Valgt prognose og plan har identiske verdier og ligger oppå hverandre i grafen.")
 
-    score_column, table_column = st.columns(2, gap="large")
+    table_column = st.container()
     scores = details = None
-    with score_column:
-        st.subheader("Hvilken metode bommer minst?")
-        st.caption("MAE · separat holdout (historikkens uke 93–104) · stykk · lavere er bedre. Ingen automatisk metodevalg.")
-        st.caption("Holdout er sluttkontroll. Bruk utviklingsvinduene under «Alle beregninger og testvinduer» til metodevurdering; endringer etter holdout krever et nytt urørt testsett.")
+    with method_review:
+        st.subheader("Vurder metode før du godkjenner")
+        st.caption("Utviklingsvinduer: historikkens uke 69–80 og 81–92. Lavere MAE er bedre; du velger metode selv øverst.")
+        st.write("MAE er gjennomsnittlig absolutt avvik per uke, målt i stykk. "
+                 "MAE på 5 betyr at prognosen i snitt bommet med 5 stykk, uansett retning.")
         try:
             scores, details = evaluate(history.quantity_sold.tolist())
         except ValueError as error:
             st.info(str(error))
         else:
             score_table = pd.DataFrame(scores)
+            development_start = history.week_start.iloc[68].strftime('%d.%m.%Y')
+            development_end = history.week_start.iloc[91].strftime('%d.%m.%Y')
+            st.caption(f"Utviklingsperioder samlet: {development_start}–{development_end}. "
+                       "Evalueringen bruker alltid de første 104 historikkukene. "
+                       "Ved lengre historikk kan resultatene gjelde eldre perioder enn grunnlaget for den nye prognosen.")
+            development = (score_table.loc[~score_table.Holdout]
+                           .groupby("Metode")["MAE (stykk)"].mean()
+                           .reindex(METHODS).reset_index())
+            st.dataframe(development.rename(columns={"MAE (stykk)": "MAE utviklingsvinduer (stykk)"}),
+                         hide_index=True, key="method_comparison", column_config={
+                             "MAE utviklingsvinduer (stykk)": st.column_config.NumberColumn(format="%.2f"),
+                         })
+            selected_mae = development.loc[development.Metode == method, "MAE (stykk)"].iloc[0]
+            selected_mae_text = f"{selected_mae:.2f}".replace('.', ',')
+            st.caption(f"Valgt metode: {method} · MAE i utviklingsvinduene: {selected_mae_text} stykk. "
+                       "Gjennomsnitt av to like lange testvinduer; dette er historiske feil, ikke en garanti for fremtiden.")
             holdout = score_table.loc[score_table.Holdout, ["Metode", "MAE (stykk)"]]
             bars = alt.Chart(holdout).mark_bar().encode(
                 x=alt.X("MAE (stykk):Q", title="MAE (stykk)", scale=alt.Scale(zero=True)),
                 y=alt.Y("Metode:N", sort=None, title=None),
                 tooltip=["Metode:N", alt.Tooltip("MAE (stykk):Q", format=".2f")],
             )
-            st.altair_chart(bars.properties(height=160), width="stretch")
-            st.dataframe(holdout, hide_index=True, key="holdout_scores")
+            with st.expander("Sluttkontroll – separat holdout (uke 93–104)"):
+                st.caption(f"Testperiode: {history.week_start.iloc[92]:%d.%m.%Y}–{history.week_start.iloc[103]:%d.%m.%Y}.")
+                st.caption("Bruk utviklingsvinduene til metodevalg først. Endringer etter vurdering av holdout krever et nytt urørt testsett.")
+                st.altair_chart(bars.properties(height=160), width="stretch")
+                st.dataframe(holdout, hide_index=True, key="holdout_scores")
     with table_column:
         st.subheader("Planens 12 uker")
         st.caption("Normal er valgt prognose. Tabellen viser scenario, separat margin og planlagt mengde uten heltallsavrunding.")

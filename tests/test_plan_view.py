@@ -33,8 +33,10 @@ class PlanViewTest(unittest.TestCase):
     def test_approval_adjustment_reopen_and_new_selection(self):
         app = self.app()
         self.assertFalse(any(b.label == 'Godkjenn og lagre planen' for b in app.button))
+        self.assertTrue(any('Datagrunnlaget er ikke lagret som aktiv versjon' in item.value for item in app.info))
         button(app, 'Lagre datasettet').click().run()
         self.assertFalse(app.exception)
+        self.assertTrue(any('Datagrunnlag lagret · Utkastet er ikke godkjent' in item.value for item in app.caption))
         preview = next(f.value for f in app.dataframe if 'Avrundet mengde' in f.value.columns)
         week = preview.iloc[0]['Uke']
         quantity = int(preview.iloc[0]['Endelig mengde']) + 10
@@ -67,6 +69,7 @@ class PlanViewTest(unittest.TestCase):
         reopened = self.app()
         reopened.selectbox(key='saved_plan').select(plans[0]['id']).run()
         button(reopened, 'Åpne godkjent plan').click().run()
+        self.assertTrue(any('Lagret godkjent plan – separat fra utkastet' in item.value for item in reopened.markdown))
         table = next(f.value for f in reopened.dataframe if 'Endelig mengde' in f.value.columns and 'Begrunnelse' in f.value.columns)
         self.assertEqual(table.iloc[0]['Endelig mengde'], quantity)
         text_rows = [item.value for item in reopened.text if 'stykk\nBegrunnelse:' in item.value]

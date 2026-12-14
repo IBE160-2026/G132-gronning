@@ -10,6 +10,7 @@ from auth_helpers import login, isolate_demo_auth
 import pandas as pd
 import streamlit as st
 from scenarios import calculate_scenarios
+from forecasting import evaluate, METHODS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -94,3 +95,29 @@ class ScenarioTest(unittest.TestCase):
             self.assertEqual(shown.Mengde.tolist(), plan[column].tolist())
             self.assertEqual(shown.Uke.tolist(), plan.Uke.tolist())
         self.assertTrue(history.Uke.iloc[-1] < boundary.data.Uke.iloc[0] < plan.Uke.iloc[0])
+
+    def test_method_comparison_excludes_holdout_and_preserves_manual_choice(self):
+        def separated_scores(values):
+            scores, details = evaluate(values)
+            for row, value in zip(scores, [2, 4, 6, 8, 10, 12, 999, 888, 0]):
+                row['MAE (stykk)'] = value if row['Holdout'] else value + values[0]
+            return scores, details
+
+        sales = pd.read_csv(ROOT / 'data/synthetic/sales_history_clean.csv')
+        with patch('forecasting.evaluate', side_effect=separated_scores):
+            app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
+            for product in ('P01', 'P05'):
+                app.selectbox(key='selected_product').select(product)
+                first = sales.loc[sales.product_id == product].quantity_sold.iloc[0]
+                for index in (0, 1):
+                    app.selectbox(key='scenario_method').select(METHODS[index]).run()
+                    self.assertFalse(app.exception)
+                    comparison = next(f.value for f in app.dataframe if 'MAE utviklingsvinduer (stykk)' in f.value)
+                    self.assertEqual(comparison['Metode'].tolist(), list(METHODS))
+                    self.assertEqual(comparison['MAE utviklingsvinduer (stykk)'].tolist(), [5 + first, 7 + first, 9 + first])
+                    expected_text = f"{[5, 7][index] + first:.2f}".replace('.', ',')
+                    self.assertTrue(any(f'Valgt metode: {METHODS[index]} · MAE i utviklingsvinduene: {expected_text} stykk.'
+                                        in item.value for item in app.caption))
+                    holdout = next(f.value for f in app.dataframe if list(f.value.columns) == ['Metode', 'MAE (stykk)'])
+                    self.assertEqual(holdout['MAE (stykk)'].tolist(), [999, 888, 0])
+                    self.assertEqual(app.selectbox(key='scenario_method').value, METHODS[index])

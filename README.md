@@ -92,12 +92,19 @@ tre prognosemetoder med historisk MAE. Eksempeldataene i `data/synthetic/` er ko
 Arbeidsflaten samler produkt- og metodevalg øverst. Hovedgrafen viser siste
 24 historikkuker, valgt prognose, lav–høy scenario uten margin og plan med
 margin for de neste 12 ukene. Juster scenario og prosenter ved siden av grafen;
-tabellen viser alle 12 planuker. Holdout-MAE beregnes for valgt produkt og
-vises separat fra utviklingsvinduene. Kort historikk gir forklaring når
+tabellen viser alle 12 planuker. «Vurder metode før du godkjenner» viser
+gjennomsnittlig MAE fra de to like lange utviklingsvinduene (uke 69–80 og
+81–92), med forklaring og resultat for valgt metode. Du velger metoden selv.
+Holdout-MAE for valgt produkt finnes separat under «Sluttkontroll – separat
+holdout (uke 93–104)». Kort historikk gir forklaring når
 prognoser eller evaluering ikke kan beregnes.
 
 «Datagrunnlag og import» samler opplasting, lagring og rettelser. Aktiv
 datakilde og importfeil vises utenfor det sammenfoldede feltet.
+Veiledningen øverst viser rekkefølgen fra datagrunnlag til eksport. Status
+forklarer om aktivt datagrunnlag er lagret før godkjenning. Et åpnet
+godkjent snapshot merkes som separat fra utkastet; eksporten gjelder dette
+snapshotet, selv om du senere endrer utkastet.
 «Alle beregninger og testvinduer» viser alle tre prognoser, formler og feil
 bak MAE; «Hele salgshistorikken» viser alle uker og salgssummen.
 Total planlagt mengde og planrader vises med én desimal; beregningene bruker
