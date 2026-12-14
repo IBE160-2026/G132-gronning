@@ -27,8 +27,8 @@ class ForecastTest(unittest.TestCase):
     def test_constant_and_zero(self):
         for value in [0, 7]:
             scores, details = evaluate([value] * 104)
-            self.assertEqual(len(scores), 9)
-            self.assertEqual(len(details), 108)
+            self.assertEqual(len(scores), 3 * len(METHODS))
+            self.assertEqual(len(details), 36 * len(METHODS))
             self.assertTrue(all(abs(row['MAE (stykk)']) < 1e-10 for row in scores))
 
     def test_short_and_invalid(self):

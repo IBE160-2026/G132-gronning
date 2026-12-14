@@ -4,6 +4,13 @@ Sammenstilt 13. desember 2026 fra eksisterende Git-historikk, spesifikasjoner
 og logger. Dette er en etterfølgende leserveiledning til bevisene, ikke en
 ny historikk eller en samling ordrette prompts. Ingen karakter påstås.
 
+Oppfølging 14. desember: Brukeren bestilte én lokal ML-kandidat etter
+sluttkontrollen av den klassiske v1-appen. Ridge-regresjon er nå fjerde
+metode med samme evaluering og planflyt. Se
+[ML-spesifikasjonen](../_bmad-output/implementation-artifacts/spec-ml-regresjon.md).
+Novemberbeslutningen om v1 uten ML bevares som historikk. Tillegget er
+ikke dokumentasjon på faglærers godkjenning av hele prosjektomfanget.
+
 ## Konkrete iterasjoner
 
 | Styring eller kontroll | Endring og resultat | Spor i repoet |
@@ -32,7 +39,7 @@ erstatter ikke sammenligning med det dokumentet faglærer faktisk godkjente.
 |---|---|---|
 | MRP II som langsiktig visjon | Første brief avgrenset allerede MVP til modul 4.1. Produksjon, kapasitet, innkjøp og økonomi er fortsatt framtidig omfang; dette var ikke en senere reduksjon av MVP | [Gjeldende brief](../_bmad-output/planning-artifacts/briefs/brief-ai-mrp-ii-2026-09-22/forecaster%20demand/brief.md) og første brief lenket ovenfor |
 | Salgshistorikk og kundeordre | Ukentlig salgshistorikk via CSV; kundeordre og kampanjeintegrasjon er utsatt for å unngå uavklarte regler og dobbelttelling | [Addendum](../_bmad-output/planning-artifacts/briefs/brief-ai-mrp-ii-2026-09-22/addendum.md), [importtester](../tests/test_sales_data.py) |
-| ML-/KI-prognose | Klassiske metoder etter brukerbeslutning. Faglærers tilbakemelding anbefalte fortsatt én ML-kandidat; godkjenning av senere bortvalg er ikke dokumentert | Spec og beslutningslogg i tabellen ovenfor |
+| ML-/KI-prognose | Klassiske metoder var avgrensningen i november. Brukeren bestilte lokal Ridge-regresjon som fjerde metode 14. desember, etter at faglærer tidligere hadde anbefalt en ML-kandidat. Ingen automatisk tuning eller språkmodell | Historisk beslutningslogg ovenfor og ML-spesifikasjonen lenket i oppfølgingen |
 | Flere roller og ekstern drift | Én lokal planleggerrolle, lokal SQLite og offentlig demokonto. Ingen produksjonspublisering | [Arkitektur](../_bmad-output/planning-artifacts/architecture/architecture-G132-gronning-2026-12-13/ARCHITECTURE-SPINE.md), [tilgangstester](../tests/test_auth_view.py) |
 | Godkjenning og eksport | Implementert med lagret kilde, uforanderlig snapshot, begrunnede justeringer og tolv eksakte eksportmengder | [Plantester](../tests/test_plans.py), [eksporttester](../tests/test_plan_export.py), prøvelogg |
 

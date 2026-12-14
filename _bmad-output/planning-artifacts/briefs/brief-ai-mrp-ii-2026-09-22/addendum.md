@@ -2,10 +2,22 @@
 title: "Module Details: Forecasting and Demand Management – MRP II"
 status: draft
 created: 2026-09-22
-updated: 2026-11-14
+updated: 2026-12-14
 ---
 
 # Module details and input to the PRD
+
+## Tillegg 14. desember 2026
+
+Brukeren bestilte én lokal ML-kandidat: Ridge-regresjon med fire salgslag,
+sin/cos for relativ uke i en 52-ukerssyklus, StandardScaler og fast alfa 1.
+Trening skjer per produkt og bare før hvert prognosetidspunkt; tolv uker
+predikeres rekursivt, med negative verdier satt til null. Samme
+evalueringsvinduer og MAE gjelder for alle fire metoder. Modellen inngår i
+scenario, godkjenning og eksport uten å endre gamle snapshot. Ingen tuning
+eller API-tjeneste. Dette erstatter den tidligere utsettelsen av ML;
+avsnittene nedenfor bevares som historisk beslutningsgrunnlag. Se
+[spesifikasjonen](../../../implementation-artifacts/spec-ml-regresjon.md).
 
 ## Original user input and scope decision
 

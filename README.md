@@ -6,8 +6,9 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 Friluft er en lokal prototype for en etterspørselsplanlegger som vil gå fra
 ukentlig salgshistorikk til en godkjent tolvukersplan. Appen er utviklet med
-KI-assistanse; selve v1-appen bruker klassiske prognosemetoder og krever
-ingen KI-tjeneste eller API-nøkkel.
+KI-assistanse. Appen sammenligner tre klassiske prognosemetoder med én
+lokalt trent ML-modell (Ridge-regresjon). Ingen ekstern KI-tjeneste eller
+API-nøkkel kreves.
 
 Se [endringsoversikten](ENDRINGSLOGG.md) for historikk fra prosjektstart,
 commit-lenker, berørte filer og hjelp til å finne endringer ved feil.
@@ -32,7 +33,9 @@ Prosessloggene er oppsummeringer av arbeidet, ikke fullstendige ordrette
 KI-samtaler. Konkrete eksempler på styring og korrigering av KI-assistert arbeid:
 
 - [Avgrensning av v1 uten KI i appen](.logs/vsalte/997-2026-11-14-12-52-53-v1-uten-ki.md):
-  brukerens beslutning avgrenset den opprinnelige MRP II-/KI-ambisjonen.
+  brukerens daværende beslutning avgrenset den opprinnelige MRP II-/KI-ambisjonen.
+  Brukeren bestilte et avgrenset ML-tillegg 14. desember; se
+  [spesifikasjonen](_bmad-output/implementation-artifacts/spec-ml-regresjon.md).
   Dette påstår ikke faglærers godkjenning av endringen.
 - [Godkjenningsspesifikasjonen](_bmad-output/implementation-artifacts/spec-plangodkjenning.md)
   fastsatte eksplisitt lagret kilde og avrunding før implementering;
@@ -84,9 +87,19 @@ sekunder. Dette er en kontroll på samme maskin, ikke en prøve på alle
 Python-versjoner eller operativsystemer. Se også
 [leveringskontrollen](_bmad-output/implementation-artifacts/leveringskontroll.md).
 
+ML-tillegget ble installert fra `requirements.txt` i et nytt miljø
+14. desember: Python 3.14.7, Streamlit 1.68.0, pandas 3.1.2, Altair 6.4.0,
+scikit-learn 1.10.0 og SciPy 1.18.1. Separat kildekopi uten eksisterende
+database bestod 48 tester på 54,004 sekunder før siste gjennomgang.
+De fem ML-testene bestod også etter cacheendringen i samme miljø.
+Utviklingsmiljøet bestod den endelige samlingen på 49 tester.
+`pip check` bestod i begge miljøer. Andre Python-versjoner er ikke prøvd;
+pip kan velge en eldre kompatibel scikit-learn innenfor intervallet på
+Python 3.11. Start serveren på nytt etter kode-/pakkeoppdatering.
+
 Appen viser en produktvelger, salgsgraf, tabell og total solgt mengde for fem
 friluftsprodukter over 104 uker. Du kan også laste opp egen CSV og sammenligne
-tre prognosemetoder med historisk MAE. Eksempeldataene i `data/synthetic/` er konstruerte
+fire prognosemetoder med historisk MAE. Eksempeldataene i `data/synthetic/` er konstruerte
 øvingsdata, ikke faktisk salgshistorikk fra en bedrift.
 
 Arbeidsflaten samler produkt- og metodevalg øverst. Hovedgrafen viser siste
@@ -105,7 +118,7 @@ Veiledningen øverst viser rekkefølgen fra datagrunnlag til eksport. Status
 forklarer om aktivt datagrunnlag er lagret før godkjenning. Et åpnet
 godkjent snapshot merkes som separat fra utkastet; eksporten gjelder dette
 snapshotet, selv om du senere endrer utkastet.
-«Alle beregninger og testvinduer» viser alle tre prognoser, formler og feil
+«Alle beregninger og testvinduer» viser alle fire prognoser, formler og feil
 bak MAE; «Hele salgshistorikken» viser alle uker og salgssummen.
 Total planlagt mengde og planrader vises med én desimal; beregningene bruker
 uavrundede verdier, så summen av avrundede rader kan avvike fra vist total.
@@ -191,16 +204,36 @@ publisering med sensitive data. Godkjente planer lagres i samme database.
 nevner glidende gjennomsnitt, eksponensiell glatting og vurdering gjennom måltall.
 Appen bruker glidende gjennomsnitt over fire uker og enkel glatting med alfa 0,3,
 initialisert med første observasjon. Flerstegsprognosene er flate. Sesongnaiv
-referanse gjentar siste 52-ukerssyklus. Dette er klassiske metoder; regresjon er
-utsatt. Parametere og MAE er prosjektvalg, ikke bekreftede krav fra pensumboken.
+referanse gjentar siste 52-ukerssyklus. Dette er de tre klassiske metodene.
+Parametere og MAE er prosjektvalg, ikke bekreftede krav fra pensumboken.
 Se [metodereferansen](https://otexts.com/fpp3/exponential-smoothing.html).
 
-Minst 52 uker trengs for treveis sammenligning, og 104 for evaluering.
+Den fjerde metoden, **Ridge-regresjon (ML)**, trener en lokal modell per
+produkt. Den lærer fra fire foregående salgstall samt sin/cos av posisjonen
+i en 52-ukerssyklus regnet fra første historikkuke. Egenskapene
+standardiseres med StandardScaler, og Ridge bruker fast alfa 1, intercept
+og SVD-løser. Modellen trenes på historikken før prognosestart, og beregner
+tolv uker rekursivt med egne prognoser som nye lagverdier. Negative
+prognoser settes til null før neste steg. Ingen hyperparametere tunes.
+Se [Ridge](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html)
+og [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html).
+Se [modellkontrakt, resultater og begrensninger](docs/ml-prognose.md).
+
+Minst 52 uker trengs for fireveis sammenligning, og 104 for evaluering.
+Ved 52 uker får ML-modellen 48 treningsrader; ved 104 får den 100.
 Trening avsluttes ved uke 68, 80 og 92 med påfølgende 12-ukers testvinduer.
 Holdout 93–104 vises separat. Ingen automatisk tuning eller metodevalg.
 For lengre historikk beholdes disse testvinduene, mens fremtidsprognosen bruker
 hele historikken. MAE måles per produkt i stykk uten heltallsavrunding.
 Ingen av metodene garanterer gode resultater på reelle sesongdata.
+Skaler og ML-modell tilpasses på nytt bare på treningsdelen i hvert
+evalueringsvindu. Faktisk salg fra testvinduene brukes bare til å beregne
+feil, aldri som lagverdier eller treningsdata for det samme vinduet.
+ML trenger ikke å slå de klassiske metodene. Holdout-resultater har allerede
+vært vist under utviklingen; det sene ML-tillegget er ikke en ny blind,
+ekstern validering. Nye ML-godkjenninger lagrer modellinnstillinger,
+treningsantall og scikit-learn-versjon i snapshotet; gamle godkjenninger
+beholdes, og CSV-eksport trener aldri modellen på nytt.
 
 ## Scenarioer
 

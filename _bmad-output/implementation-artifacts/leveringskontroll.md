@@ -22,6 +22,16 @@ Eksakt fristklokkeslett og eventuell lengdegrense er ikke oppgitt.
 
 ## Siste oppfølging 14. desember
 
+Senere samme dag bestilte brukeren én ML-kandidat. Lokal Ridge-regresjon
+er lagt til som fjerde metode med samme evaluerings- og godkjenningsflyt.
+Dette erstatter bare den tidligere utsettelsen av ML; historiske
+v1-avgrensninger nedenfor er bevart. 49 tester bestod etter gjennomgangen,
+ren installasjon er kontrollert, og en ML-plan ble faktisk godkjent,
+gjenåpnet og eksportert med tolv korrekte CSV-rader. Se
+[ML-kontrollen](../../.logs/vsalte/990-2026-12-14-ml-regresjon.md) og
+[modellkontrakten](../../docs/ml-prognose.md). Faglærers godkjenning av
+samlet prosjektomfang påstås fortsatt ikke.
+
 - Forbedret veiledning og metodepresentasjon ligger på GitHub i commit
   `6e1c219bca466677289e6123728426f292984580`. Alle 43 tester bestod etter
   endringene på 46,790 sekunder.

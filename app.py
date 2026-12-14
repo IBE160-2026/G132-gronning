@@ -8,7 +8,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from sales_data import validate_csv
-from forecasting import METHODS, forecast, evaluate
+from forecasting import METHODS, ML_METHOD, forecast, evaluate
 from scenarios import calculate_scenarios
 from storage import DatasetStore
 from auth_ui import require_planner, dataset_download
@@ -97,6 +97,9 @@ with choices:
         )
     with method_column:
         method = st.selectbox("Prognosemetode", METHODS, key="scenario_method")
+        if method == ML_METHOD:
+            st.caption("ML: Ridge-regresjon trenes lokalt på dette produktets tidligere salg. "
+                       "Sammenlign historisk MAE med de klassiske metodene; ML er ikke automatisk best.")
 history = sales.loc[sales["product_id"] == selected_product].sort_values("week_start")
 track_source(source_bytes, active_id, selected_product, method)
 if active_id:
@@ -269,11 +272,18 @@ else:
 
     with st.expander("Alle beregninger og testvinduer"):
         st.write("Glidende gjennomsnitt: siste 4 uker. Enkel eksponensiell glatting: α = 0,3, startnivå = første salgstall. Sesongnaiv: samme uke i forrige 52-ukerssyklus.")
+        st.write("Ridge-regresjon (ML): fire foregående salgstall og sin/cos for en 52-ukerssyklus. "
+                 "StandardScaler og Ridge med fast α = 1 trenes bare på tidligere observasjoner, separat per produkt og testvindu. "
+                 "Tolv uker beregnes rekursivt med egne prognoser som nye lagverdier; negative prognoser settes til null.")
+        st.caption("Syklusposisjonen regnes fra første historikkuke, ikke kalenderens ukenummer. "
+                   "ML har ingen automatisk tuning og trenger ingen API-nøkkel. "
+                   "Lite og syntetisk datagrunnlag begrenser hva evalueringen kan si om reell prognosekvalitet.")
         st.caption("Faste pedagogiske parametere, ikke optimalisert på testdata. Glidende gjennomsnitt og enkel glatting gir flate 12-ukersprognoser og modellerer ikke sesong eller trend eksplisitt.")
-        st.markdown("Faglig grunnlag: [SCM200 våren 2026](https://www.himolde.no/studier/emner/log/2026/var/scm200.html). Metodene er klassiske statistiske metoder, ikke en trent KI-modell.")
+        st.markdown("Faglig grunnlag for de klassiske metodene: [SCM200 våren 2026](https://www.himolde.no/studier/emner/log/2026/var/scm200.html). "
+                    "Glidende gjennomsnitt, glatting og sesongnaiv er klassiske statistiske metoder. Ridge er en lokalt trent ML-modell.")
         st.write("Normal = prognose. Høy = normal × (1 + økning/100). Lav = normal × (1 − reduksjon/100). Planlagt mengde = valgt scenario × (1 + margin/100).")
         st.caption("Desimaler beholdes i beregningen; godkjenningsutkastet viser avrundede heltall separat.")
-        st.write("Alle tre metoders fremtidsprognoser")
+        st.write("Alle fire metoders fremtidsprognoser")
         st.dataframe(future.reset_index(), hide_index=True, key="all_forecasts")
         if scores is not None:
             st.write("Utviklingsvinduer (historikkens uke 69–80 og 81–92)")

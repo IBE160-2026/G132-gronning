@@ -30,3 +30,7 @@ pikslers vindusbredde i begge temaer. Beregnet kontrast for hovedtekst og
 forklaringstekst på hovedbakgrunnen består. Sammenhengende tastaturflyt,
 skjermleserprøve og øvrige komponentfarger står fortsatt åpne; se
 [tilgjengelighetskontrollen](../../docs/tilgjengelighet.md).
+
+- source_spec: `spec-ml-regresjon.md`
+  summary: Vurder et eget grensesnitt for beregning av bare valgt metode ved godkjenning.
+  evidence: Felles forecast returnerer alle fire metoder, også ved klassisk plangodkjenning. Ny cache unngår gjentatt ML-trening for uendret historikk, men første kall er fortsatt koblet til ML. Ingen gyldig inndata som får Ridge til å feile mens klassiske metoder lykkes er påvist. Uavhengig beregning krever endring i funksjonsgrensesnitt og er utsatt som intern videreutvikling, ikke registrert som en bekreftet brukerfeil.

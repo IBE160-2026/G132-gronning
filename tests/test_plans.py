@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from auth import DEMO_PASSWORD, DEMO_USERNAME, SESSION_SECONDS, load_account, service
 from auth_helpers import isolate_demo_auth
-from forecasting import METHODS
+from forecasting import METHODS, ML_METHOD
 from plan_storage import PlanStore
 from plans import approve_plan, build_draft
 from storage import DatasetStore
@@ -59,6 +59,20 @@ class PlansTest(unittest.TestCase):
         self.assertEqual(self.store.list_plans(self.token), [])
         with self.assertRaises(ValueError):
             approve_plan(self.store, self.token, **dict(self.choices, dataset_id=None))
+
+    def test_ml_snapshot_records_training_parameters_and_stays_immutable(self):
+        snapshot = approve_plan(self.store, self.token, **dict(self.choices, method=ML_METHOD))
+        self.assertEqual(snapshot['calculation_version'], 'forecasting-ridge-v1')
+        parameters = snapshot['parameters']
+        self.assertEqual(parameters['alpha'], 1.0)
+        self.assertEqual(parameters['lags'], 4)
+        self.assertEqual(parameters['training_samples'], 48)
+        self.assertEqual(parameters['scaling'], 'StandardScaler')
+        self.assertTrue(parameters['fit_intercept'])
+        self.assertTrue(parameters['scikit_learn_version'])
+        self.datasets.correct_quantity(self.version, 'X', '2024-12-23', 99, 'Ny observasjon')
+        with patch('plans.forecast', side_effect=AssertionError('Gjenåpning skal ikke trene')):
+            self.assertEqual(PlanStore(DatasetStore(self.path)).get(snapshot['id'], self.token), snapshot)
 
     def test_snapshot_survives_restart_corrections_and_mutation(self):
         week = build_draft(self.datasets, **self.choices)['weeks'][0]['week_start']

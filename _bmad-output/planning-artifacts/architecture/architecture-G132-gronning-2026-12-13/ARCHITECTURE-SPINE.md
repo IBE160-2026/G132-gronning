@@ -7,7 +7,7 @@ paradigm: layered
 scope: Lokal etterspørselsplanlegging, lagring, godkjenning og eksport
 status: final
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 binds: [import, forecasting, scenarios, approval, export, authentication]
 sources: [app.py, auth.py, plans.py, storage.py, plan_storage.py]
 companions: [.memlog.md]
@@ -17,6 +17,8 @@ companions: [.memlog.md]
 
 Dette er en dokumentasjon av eksisterende kode per 13. desember 2026,
 ikke en påstand om at dokumentet styrte tidligere implementasjon.
+Oppdatert 14. desember med brukerbestilt lokal ML-kandidat; tidligere
+logger/specs om v1 uten ML beskriver beslutningen før dette tillegget.
 
 ## Design Paradigm
 
@@ -63,10 +65,15 @@ flowchart TD
 - **Binds:** forecasting, scenarios, approval
 - **Prevents:** Ulike beregninger i forhåndsvisning og eksport.
 - **Rule:** Prognoser bruker MA(4), enkel glatting med alfa 0,3 og
-  sesongnaiv referanse med periode 52. Horisonten er tolv uker etter siste
+  sesongnaiv referanse med periode 52 samt lokal Ridge-regresjon med fire
+  salgslag og sin/cos for 52-ukerssyklus, StandardScaler og fast alfa 1.
+  ML trenes bare på tidligere observasjoner og predikerer rekursivt med
+  negative mengder satt til null. Horisonten er tolv uker etter siste
   observasjon. Scenario anvendes før separat margin. Godkjente ukemengder
   avrundes med 0,5 opp; endringer krever begrunnelse. MAE bruker desimaler.
-  Ingen KI, automatisk modellvalg eller tuning inngår i v1.
+  Ingen automatisk modellvalg, tuning eller ekstern KI-tjeneste inngår.
+  ML-snapshot lagrer parametere, treningsantall og pakkeversjon; gjenåpning
+  og eksport bruker lagrede verdier uten å trene modellen på nytt.
 
 ### AD-4 — [ADOPTED] Lokal demonstrasjon er driftsgrensen
 
@@ -99,6 +106,9 @@ Dette er kontrollbevis, ikke nye minimumskrav eller en komplett pakkelås.
 | Streamlit | 1.67.0 |
 | pandas | 3.1.1 |
 | Altair | 6.3.0 |
+
+ML-tillegget 14. desember er kontrollert med scikit-learn 1.10.0 og
+SciPy 1.18.1. Nytt installasjonsmiljø og avgrensninger er dokumentert i README.
 
 ## Structural Seed
 

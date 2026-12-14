@@ -2,10 +2,21 @@
 title: "Product Brief: Forecasting and Demand Management – MRP II"
 status: draft
 created: 2026-09-22
-updated: 2026-11-17
+updated: 2026-12-14
 ---
 
 # Product Brief: Forecasting and Demand Management – MRP II
+
+## Tillegg 14. desember 2026 — lokal ML-sammenligning
+
+Brukeren har nå bestilt én lokal Ridge-regresjon som fjerde metode ved
+siden av de tre klassiske. Samme historikk, tolvukershorisont, tidsordnede
+vinduer og MAE beholdes; ingen automatisk tuning, metodevalg eller API.
+Dette erstatter bare den tidligere avgrensningen om å utsette en trent
+modell. De øvrige avgrensningene gjelder fortsatt. Se
+[spesifikasjonen](../../../../implementation-artifacts/spec-ml-regresjon.md).
+Avsnittene nedenfor bevarer beslutningsgrunnlaget fra november; de er
+historikk der de sier at ML er utsatt. Faglærers godkjenning påstås ikke.
 
 ## Executive summary
 

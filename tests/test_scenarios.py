@@ -99,7 +99,7 @@ class ScenarioTest(unittest.TestCase):
     def test_method_comparison_excludes_holdout_and_preserves_manual_choice(self):
         def separated_scores(values):
             scores, details = evaluate(values)
-            for row, value in zip(scores, [2, 4, 6, 8, 10, 12, 999, 888, 0]):
+            for row, value in zip(scores, [2, 4, 6, 8, 8, 10, 12, 14, 999, 888, 0, 777]):
                 row['MAE (stykk)'] = value if row['Holdout'] else value + values[0]
             return scores, details
 
@@ -114,10 +114,10 @@ class ScenarioTest(unittest.TestCase):
                     self.assertFalse(app.exception)
                     comparison = next(f.value for f in app.dataframe if 'MAE utviklingsvinduer (stykk)' in f.value)
                     self.assertEqual(comparison['Metode'].tolist(), list(METHODS))
-                    self.assertEqual(comparison['MAE utviklingsvinduer (stykk)'].tolist(), [5 + first, 7 + first, 9 + first])
+                    self.assertEqual(comparison['MAE utviklingsvinduer (stykk)'].tolist(), [5 + first, 7 + first, 9 + first, 11 + first])
                     expected_text = f"{[5, 7][index] + first:.2f}".replace('.', ',')
                     self.assertTrue(any(f'Valgt metode: {METHODS[index]} · MAE i utviklingsvinduene: {expected_text} stykk.'
                                         in item.value for item in app.caption))
                     holdout = next(f.value for f in app.dataframe if list(f.value.columns) == ['Metode', 'MAE (stykk)'])
-                    self.assertEqual(holdout['MAE (stykk)'].tolist(), [999, 888, 0])
+                    self.assertEqual(holdout['MAE (stykk)'].tolist(), [999, 888, 0, 777])
                     self.assertEqual(app.selectbox(key='scenario_method').value, METHODS[index])

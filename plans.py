@@ -5,7 +5,8 @@ import math
 from uuid import uuid4
 
 from auth import load_account, service
-from forecasting import ALPHA, HORIZON, METHODS, WINDOW, forecast
+from forecasting import ALPHA, HORIZON, METHODS, WINDOW, ML_METHOD, ML_ALPHA, ML_LAGS, SEASON_LENGTH, forecast
+from importlib.metadata import version
 from sales_data import validate_csv
 from scenarios import calculate_scenarios
 
@@ -66,12 +67,20 @@ def build_draft(store, dataset_id, product_id, product_name, method,
                          reason=reason.strip(), quantity=quantity))
     if failures:
         raise ValueError('\n'.join(failures))
-    parameters = ({'window': WINDOW} if method == METHODS[0] else
-                  {'alpha': ALPHA, 'initial_level': 'first_observation'} if method == METHODS[1] else
-                  {'season_length': 52})
+    if method == ML_METHOD:
+        parameters = dict(alpha=ML_ALPHA, lags=ML_LAGS, season_length=SEASON_LENGTH,
+                          seasonal_features='sin_cos_relative_week', scaling='StandardScaler',
+                          solver='svd', recursive=True, negative_predictions='clip_to_zero',
+                          fit_intercept=True,
+                          training_samples=len(history) - ML_LAGS,
+                          scikit_learn_version=version('scikit-learn'))
+    else:
+        parameters = ({'window': WINDOW} if method == METHODS[0] else
+                      {'alpha': ALPHA, 'initial_level': 'first_observation'} if method == METHODS[1] else
+                      {'season_length': 52})
     return dict(dataset_id=dataset_id, product_id=product_id, product_name=product_name,
                 unit='units', method=method, parameters=parameters,
-                calculation_version=CALCULATION_VERSION,
+                calculation_version='forecasting-ridge-v1' if method == ML_METHOD else CALCULATION_VERSION,
                 forecast_origin=history.week_start.iloc[-1].strftime('%Y-%m-%d'),
                 forecast_at=datetime.now(timezone.utc).isoformat(),
                 scenario=scenario, high_pct=high_pct, low_pct=low_pct, margin_pct=margin_pct,

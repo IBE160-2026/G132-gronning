@@ -9,7 +9,7 @@ import unittest
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 from auth_helpers import login, isolate_demo_auth
-from forecasting import evaluate
+from forecasting import evaluate, METHODS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,12 +41,12 @@ class SalesViewTest(unittest.TestCase):
                 self.assertEqual(int(total.value.replace(' ', '')), int(expected.quantity_sold.sum()))
                 future = next(f.value for f in app.dataframe if 'Sesongnaiv' in f.value)
                 self.assertEqual(len(future), 12)
-                self.assertEqual(len(future.columns), 4)
+                self.assertEqual(len(future.columns), len(METHODS) + 1)
                 self.assertEqual(future.iloc[0, 0], pd.Timestamp(expected.week_start.iloc[-1]) + pd.Timedelta(weeks=1))
                 scores = next(f.value for f in app.dataframe if list(f.value.columns) == ['Metode', 'MAE (stykk)'])
                 expected_scores, _ = evaluate(expected.quantity_sold.tolist())
                 self.assertEqual(scores['MAE (stykk)'].tolist(), [s['MAE (stykk)'] for s in expected_scores if s['Holdout']])
-                self.assertEqual(len(next(f.value for f in app.dataframe if 'Testperiode' in f.value)), 6)
+                self.assertEqual(len(next(f.value for f in app.dataframe if 'Testperiode' in f.value)), 2 * len(METHODS))
 
     def test_short_history_keeps_history_and_explains_missing_results(self):
         sales = pd.read_csv(ROOT / 'data/synthetic/sales_history_clean.csv')

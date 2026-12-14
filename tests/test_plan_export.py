@@ -14,6 +14,7 @@ from auth_helpers import isolate_demo_auth, login
 from plan_export import export_plan, FIELDS
 from plan_storage import PlanStore
 from storage import DatasetStore
+from forecasting import ML_METHOD
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,6 +32,7 @@ class PlanExportTest(unittest.TestCase):
                 'FORECAST_DB_PATH': str(Path(directory) / 'test.db')}):
             app = login(AppTest.from_file(str(ROOT / 'app.py')).run())
             self.assertFalse(any('download="plan-' in m.value for m in app.markdown))
+            app.selectbox(key='scenario_method').select(ML_METHOD).run()
             button(app, 'Lagre datasettet').click().run()
             preview = next(f.value for f in app.dataframe if 'Avrundet mengde' in f.value.columns)
             week = preview.iloc[0]['Uke']
@@ -43,6 +45,9 @@ class PlanExportTest(unittest.TestCase):
             store = PlanStore(DatasetStore(Path(directory) / 'test.db'))
             token = app.session_state['_auth_token']
             saved = store.list_plans(token)[0]
+            self.assertEqual(saved['method'], ML_METHOD)
+            self.assertEqual(saved['parameters']['training_samples'], 100)
+            app.selectbox(key='scenario_method').select('Sesongnaiv').run()
             app.selectbox(key='selected_scenario').select('Høy').run()
             button(app, 'Logg ut').click().run()
             self.assertFalse(any('download="plan-' in m.value for m in app.markdown))
