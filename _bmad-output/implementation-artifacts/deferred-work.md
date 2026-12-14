@@ -22,3 +22,11 @@ var byteidentisk med SQLite-originalen: 12 518 byte, 520 datarader, fem produkte
 - source_spec: `spec-sporbar-leveranse.md`
   summary: Fullfør tastaturflyt, skjermleser-/kontrastkontroll og visuell prøve med en lang begrunnelse i godkjent plans tekstalternativ.
   evidence: Innlogging med tastatur og Enter på tekstpanelet er faktisk prøvd. Lang begrunnelse og tolv tekstlinjer er automatisk kontrollert. Visuell langtekstprøve i nettleser er ikke utført; ingen påstand om full tilgjengelighetsgodkjenning.
+
+## Oppdatert kontrollstatus 14. desember 2026
+
+Visuell langtekstprøve i punktet ovenfor er utført i Edge ved omtrent 530
+pikslers vindusbredde i begge temaer. Beregnet kontrast for hovedtekst og
+forklaringstekst på hovedbakgrunnen består. Sammenhengende tastaturflyt,
+skjermleserprøve og øvrige komponentfarger står fortsatt åpne; se
+[tilgjengelighetskontrollen](../../docs/tilgjengelighet.md).

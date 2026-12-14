@@ -3,3 +3,11 @@ address = "127.0.0.1"
 enableXsrfProtection = true
 enableCORS = true
 enableStaticServing = false
+
+[theme.light]
+textColor = "#111111"
+backgroundColor = "#FFFFFF"
+
+[theme.dark]
+textColor = "#FAFAFA"
+backgroundColor = "#171514"

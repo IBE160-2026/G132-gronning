@@ -20,8 +20,62 @@ Innholdet vises med Streamlits tekstkomponent, uten å tolke begrunnelsen som
 Markdown eller HTML. Dette gir et alternativ til avkortede celler og
 horisontal tabellnavigasjon; det erstatter ikke selve beregningstabellen.
 
+## Oppfølging 13.–14. desember
+
+Tabellen ovenfor beskriver den første kontrollen 13. desember. Senere samme
+dag ble en lang begrunnelse lest helt til siste setning i et omtrent 530
+piksler bredt Edge-vindu, i både lyst og mørkt tema. Teksten brøt over flere
+linjer uten horisontal rulling. Lyst tema ble kontrollert på nytt 14. desember.
+
+Med tastatur ble datagrunnlag, scenario, prosentfelt, ukejustering,
+begrunnelse, bekreftelse og godkjenning prøvd. Prøven opprettet to syntetiske
+testplaner; den andre har ID `09447876-0088-491b-bdbc-41080498f796`.
+Gjenåpning med tastatur var ikke pålitelig i automatiseringen, og mus ble
+brukt til langtekstkontrollen. Dette er derfor en delkontroll, ikke en
+bestått sammenhengende tastaturflyt. Ingen opprinnelige salgsdata ble endret.
+
+Prøvde taster var Tab/Shift+Tab for å flytte fokus, piltast og Enter for
+scenario, Ctrl+A og inntasting i prosent-/mengdefelt, mellomrom for
+bekreftelsen og Enter for godkjenning. Siste sikre fokuspunkt var knappen
+«Godkjenn og lagre planen». Ctrl+F søkte etter gjenåpningsområdet, men etter
+Escape var ikke tastaturfokus sikkert flyttet dit. Enter opprettet derfor
+en ny godkjenning. Neste prøve må følge synlig fokus med Tab fra
+godkjenningsknappen til valg og åpning av lagret plan, uten nettlesersøk.
+Observasjonen påviser ikke en feil i appens tastaturbetjening.
+
+Temaene har nå eksplisitte tekst- og bakgrunnsfarger. Skriptet
+`scripts/check_text_contrast.py` beregner sRGB-kontrast for hovedbakgrunnen:
+
+| Tema | Vanlig tekst | Forklaringstekst ved 60 % opasitet |
+|---|---:|---:|
+| Lyst | 18,88:1 | 4,94:1 |
+| Mørkt | 17,44:1 | 6,84:1 |
+
+Dette er beregnede fargepar, ikke målte CSS-verdier fra alle komponenter.
+Opasitet 0,6 er kontrollert i kildekoden til installert Streamlit 1.67.0.
+Ved en annen Streamlit-versjon må denne forutsetningen kontrolleres på nytt.
+Skriptet stopper derfor hvis installert versjon avviker fra 1.67.0, også i
+det tidligere dokumenterte rene miljøet med Streamlit 1.68.0. Dette stopper
+bare kontrastberegningen; det endrer ikke appens støttede versjonsintervall.
+Alle fire par overstiger 4,5:1, kravet til vanlig tekst i
+[WCAG 2.2 kontrastminimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+Diagrammer, sekundære bakgrunner, statusfarger og fokusmarkeringer omfattes
+ikke av beregningen. JPEG-piksler og kantutjevning er ikke brukt som eksakt
+fargegrunnlag.
+
+Kjør kontrollen fra prosjektroten:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_text_contrast.py
+```
+
+Tre automatiserte innloggings-/tilgangstester bestod 14. desember på 3,956
+sekunder. Kontrastformelens referansepar svart/hvitt (21:1) og hvitt/hvitt
+(1:1) ble også kontrollert. Den tidligere komplette suiten på 42 tester er
+ikke kjørt på nytt for denne avgrensede temaendringen.
+
 ## Gjenstående kontroll
 
-Hele kjerneflyten med bare tastatur, faktisk skjermleserprøve og målt
-kontrast gjenstår. Test dette før det eventuelt påstås full universell
+Hele kjerneflyten med bare tastatur, faktisk skjermleserprøve og kontrast
+for øvrige komponenter gjenstår. Test dette før det eventuelt påstås full universell
 utforming. De dokumenterte delkontrollene skal ikke merkes som en slik godkjenning.
